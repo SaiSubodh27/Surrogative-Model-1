@@ -1,0 +1,227 @@
+﻿"""
+FULL FEATURE EXTRACTION FOR 321 EXPERIMENTAL CIFs
+Uses the same pipeline as Matterverse training
+Extracts matminer + M3GNet + engineered features
+"""
+
+import sys, os, pickle, warnings, numpy as np, pandas as pd
+from pathlib import Path
+
+warnings.filterwarnings("ignore")
+
+sys.path.insert(0, str(Path(__file__).parent / "Matterverse"))
+
+# Config
+WORKSPACE = Path(r"c:\Users\saisu\OneDrive\Desktop\Surroggative modesl")
+CIF_DIR = WORKSPACE / "_Archive_Old_Files" / "Obliex_extracted" / "all_randomized_cifs"
+OUT_DIR = WORKSPACE / "pipeline_outputs"
+RESULT_DIR = OUT_DIR / "finetuning_results"
+RESULT_DIR.mkdir(exist_ok=True)
+
+KB = 8.617333262145e-5
+SEED = 42
+np.random.seed(SEED)
+
+print(f"""
+â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—
+â•‘  EXTRACT FULL FEATURES (Matminer + M3GNet + Engineered)                  â•‘
+â•‘  for 321 Experimental CIFs Using Matterverse Pipeline                    â•‘
+â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+CIF Directory  : {CIF_DIR}
+Output Dir     : {RESULT_DIR}
+Expected feat  : ~343 (for Model 1) + ~312 (for Model 2)
+""")
+
+try:
+    from Matterverse.feature_pipeline import extract_matminer_batch
+    from Matterverse.m3gnet_embeddings import (extract_embeddings_batch,
+                                               reduce_embeddings_pca, 
+                                               load_m3gnet)
+    print("âœ… Imported Matterverse feature extraction modules\n")
+except ImportError as e:
+    print(f"âŒ Could not import Matterverse modules: {e}")
+    print("   Falling back to basic matminer-only features...")
+
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# Fast feature extraction
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+def extract_basic_features():
+    """Matminer-only features (when M3GNet unavailable)"""
+    from pymatgen.core import Structure, Composition
+    from matminer.featurizers.composition import (
+        ElementProperty, Stoichiometry, ValenceOrbital, IonProperty
+    )
+    from matminer.featurizers.structure import DensityFeatures, GlobalSymmetryFeatures
+    
+    print("ðŸ”„ Extracting matminer features (no M3GNet)...")
+    
+    featurizers = {
+        'stoich': Stoichiometry(),
+        'ep': ElementProperty.from_preset("magpie"),
+        'vo': ValenceOrbital(),
+        'ip': IonProperty(),
+        'df': DensityFeatures(),
+        'gs': GlobalSymmetryFeatures(),
+    }
+    
+    all_feats = []
+    mat_ids = []
+    failed = 0
+    
+    cif_files = sorted(CIF_DIR.glob("*.cif"))
+    print(f"Processing {len(cif_files)} CIF files...")
+    
+    for i, cif_path in enumerate(cif_files):
+        if (i + 1) % 50 == 0:
+            print(f"  [{i+1}/{len(cif_files)}]...")
+        
+        mat_id = cif_path.stem
+        feats = {}
+        
+        try:
+            struct = Structure.from_file(str(cif_path))
+            comp = struct.composition
+            
+            # Composition features
+            for fname in ['stoich', 'ep', 'vo', 'ip']:
+                try:
+                    f = featurizers[fname]
+                    vals = f.featurize(comp)
+                    labels = f.feature_labels()
+                    
+                    if fname == 'ep':
+                        keep = ['mean', 'range', 'std']
+                        for l, v in zip(labels, vals):
+                            if any(k in l for k in keep):
+                                feats[f"{fname}_{l}"] = v
+                    else:
+                        for l, v in zip(labels, vals):
+                            feats[f"{fname}_{l}"] = v
+                except:
+                    pass
+            
+            # Structure features
+            for fname in ['df', 'gs']:
+                try:
+                    f = featurizers[fname]
+                    vals = f.featurize(struct)
+                    labels = f.feature_labels()
+                    for l, v in zip(labels, vals):
+                        feats[f"{fname}_{l}"] = v
+                except:
+                    pass
+            
+            # Engineered features
+            try:
+                vol = struct.volume
+                n_atoms = len(struct)
+                density = struct.density
+                
+                feats['volume'] = vol
+                feats['n_atoms'] = n_atoms
+                feats['density'] = density
+                feats['volume_per_atom'] = vol / (n_atoms + 1e-8)
+                feats['log_volume'] = np.log(vol + 1e-8)
+                feats['log_density'] = np.log(density + 1e-8)
+            except:
+                pass
+            
+            if len(feats) > 20:  # Only keep if we got features
+                all_feats.append(feats)
+                mat_ids.append(mat_id)
+        except:
+            failed += 1
+    
+    X = pd.DataFrame(all_feats)
+    X = X.fillna(X.median())
+    
+    print(f"\nâœ… Extracted {X.shape[0]} Ã— {X.shape[1]} features (failed: {failed})")
+    return X, mat_ids
+
+
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# Try to use matterverse pipeline
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+try:
+    print("Attempting full Matterverse feature extraction...")
+    
+    # List CIF files
+    cif_files = sorted(CIF_DIR.glob("*.cif"))
+    cif_paths = [str(p) for p in cif_files]
+    mat_ids = [p.stem for p in cif_files]
+    
+    print(f"CIFs to process: {len(cif_paths)}")
+    
+    # Try to extract matminer
+    print("\n[1] Extracting matminer features...")
+    try:
+        mm_df = extract_matminer_batch(cif_paths, mat_ids, n_jobs=4)
+        print(f"    âœ… {mm_df.shape}")
+    except Exception as e:
+        print(f"    âš ï¸  Matminer batch failed: {e}")
+        mm_df = None
+    
+    # Try to extract M3GNet embeddings
+    print("\n[2] Extracting M3GNet embeddings...")
+    try:
+        m3gnet_model, _ = load_m3gnet()
+        embed_matrix, embed_ids = extract_embeddings_batch(
+            cif_paths, mat_ids, model=m3gnet_model, batch_size=10
+        )
+        embed_reduced, _ = reduce_embeddings_pca(embed_matrix, n_components=64)
+        embed_df = pd.DataFrame(
+            embed_reduced,
+            index=embed_ids,
+            columns=[f"m3g_pc{i}" for i in range(64)]
+        )
+        print(f"    âœ… {embed_df.shape}")
+    except Exception as e:
+        print(f"    âš ï¸  M3GNet embedding failed: {e}")
+        embed_df = None
+    
+    # Combine all features
+    print("\n[3] Combining features...")
+    if mm_df is not None:
+        X = mm_df.copy()
+        print(f"    Start with matminer: {X.shape}")
+    else:
+        X = None
+    
+    if embed_df is not None:
+        if X is not None:
+            X = X.join(embed_df, how='left')
+        else:
+            X = embed_df.copy()
+        print(f"    After adding M3GNet: {X.shape}")
+    
+    if X is None:
+        print("    âš ï¸  All extractions failed, using basic features only...")
+        X, mat_ids = extract_basic_features()
+    else:
+        X = X.fillna(X.median())
+        print(f"    âœ… Final: {X.shape}")
+
+except Exception as e:
+    print(f"âŒ Error in matterverse pipeline: {e}")
+    print("   Falling back to basic extraction...")
+    X, mat_ids = extract_basic_features()
+
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# Save features
+# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+print(f"\nðŸ’¾ Saving features...")
+save_path = RESULT_DIR / "full_features_experimental.pkl"
+with open(save_path, 'wb') as f:
+    pickle.dump((X, mat_ids), f)
+
+print(f"âœ… Saved: {X.shape[0]} samples Ã— {X.shape[1]} features")
+print(f"   Path: {save_path}")
+print(f"\nFeature columns (first 10):")
+for i, col in enumerate(X.columns[:10]):
+    print(f"   {i+1:2d}. {col}")
+if X.shape[1] > 10:
+    print(f"   ... and {X.shape[1]-10} more")

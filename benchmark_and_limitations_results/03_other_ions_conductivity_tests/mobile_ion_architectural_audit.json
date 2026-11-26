@@ -1,0 +1,54 @@
+{
+  "pipeline_mobile_ion_dependence": {
+    "li_hardcoded_features": [
+      "li_fraction",
+      "n_li_sites",
+      "li_site_frac",
+      "li_cn_mean",
+      "li_cn_std",
+      "li_cn_min",
+      "li_cn_max",
+      "li_bl_mean",
+      "li_bl_std",
+      "li_bl_min",
+      "li_bl_max",
+      "li_distortion_mu",
+      "li_distortion_max",
+      "li_wyckoff_mu",
+      "li_wyckoff_max",
+      "li_dim",
+      "li_dim_1d",
+      "li_dim_2d",
+      "li_dim_3d",
+      "li_transference_number",
+      "li_per_anion",
+      "li_frac"
+    ],
+    "universal_elemental_features": [
+      "Magpie elemental descriptors (mean/range of Electronegativity, CovalentRadius, MeltingT, MendeleevNumber, etc.)",
+      "Valence electron counts (s, p, d, f orbital fractions)",
+      "Stoichiometric norms (L0, L2, L3, L5, L7, L10 norms)",
+      "Crystal system, space group number, centrosymmetry, number of symmetry operations"
+    ],
+    "universal_structural_features": [
+      "Unit cell volume (lat_vol)",
+      "Lattice parameters (lat_a, lat_b, lat_c)",
+      "Volume per atom (vol_per_atom)",
+      "Density (dens_density)",
+      "Packing fraction"
+    ]
+  },
+  "generalization_blockers": [
+    "Hardcoded 'Li' symbol checks in pymatgen structure parsing (e.g. [site for site in struct if site.specie.symbol == 'Li'])",
+    "Larsen percolation dimensional analysis run strictly on Li-Li distance cutoffs (2.5 - 4.5 A)",
+    "Voronoi and CrystalNN coordination graphs computed solely around Li centers",
+    "Training data domain restricted to Materials Project Li-containing structures (9,956 CIFs) and OBLiEx (321 Li solid electrolytes)"
+  ],
+  "engineering_solution_to_enable_other_ions": [
+    "Step 1: Parametrize mobile ion as an argument (e.g. --mobile-ion Na, H, O, F, Mg)",
+    "Step 2: Replace hardcoded 'Li' string with mobile_ion_specie in neighbor finding & site counting",
+    "Step 3: Scale percolation cutoff distances dynamically using Shannon ionic radii (r_Li=0.76A, r_Na=1.02A, r_O=1.40A, r_F=1.33A)",
+    "Step 4: Incorporate formal ionic charge z (+1 for Li/Na/H, +2 for Mg, -1 for F, -2 for O) into electrostatic migration energy scaling",
+    "Step 5: Train ion-specific calibration regressors or a unified multi-carrier GNN surrogate"
+  ]
+}

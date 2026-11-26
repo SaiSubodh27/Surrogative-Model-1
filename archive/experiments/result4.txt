@@ -1,0 +1,16 @@
+Extracting features...
+Predicting Pre-Exponential Factor (A)...
+Predicting Activation Energy (Ea)...
+Base Predicts: [[1.77830859 1.66757548 1.80743313 1.94001414 1.93599926 3.6578679
+  1.21713218]]
+Calculating Final Ionic Conductivity (Base)...
+Applying Delta Learning Corrector...
+
+================= FINAL RESULTS =================
+ Pre-factor (A)               : 1.0000e+05 S/cm
+ Act. Energy (Ea)             : 0.5079 eV
+ BASE Conductivity (298K)     : 2.6004e-04 S/cm
+ ------------------------------------------------
+ Predicted Residual Error     : -3.7551 (log10 S/cm)
+ CORRECTED Conductivity (298K): 4.5705e-08 S/cm
+======================================================

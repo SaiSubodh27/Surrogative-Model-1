@@ -1,0 +1,4 @@
+Predicting for CIF: target_material.cif
+Predicted log10(A): 5.0000
+Predicted Ea: 0.4659 eV
+Predicted Ionic Conductivity (298.15 K): 1.3316e-03 S/cm

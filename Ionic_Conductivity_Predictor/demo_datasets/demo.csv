@@ -1,0 +1,2 @@
+mv_id,Formula,nsites,cell_volume_A3,density_g_cm3,cif_path,reference_Ea_eV,reference_log10_A,reference_sigma_RT_S_cm,source
+demo-llzo-cubic-001,Li7La3Zr2O12,232,2180.917,5.115,LLZO_cubic_demo.cif,0.3,6.5,0.0003,"Awaka et al. 2009 (cubic Ia-3d LLZO), literature reference values"

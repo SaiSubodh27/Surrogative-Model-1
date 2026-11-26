@@ -1,0 +1,346 @@
+feature_name,group,featurizer_class,missing_pct
+material_id,Compositional,Unknown (Pre-extracted),0.0
+formula_pretty,Compositional,Unknown (Pre-extracted),0.0
+volume_change_pct,Structural,Unknown (Pre-extracted),0.0
+thermal_stability,Compositional,Unknown (Pre-extracted),0.0
+band_gap,Compositional,Unknown (Pre-extracted),0.0
+electronic_conductivity_category,Compositional,Unknown (Pre-extracted),0.0
+estimated_voltage_window_eV,Structural,Unknown (Pre-extracted),0.0
+energy_above_hull,Compositional,Unknown (Pre-extracted),0.0
+is_stable,Compositional,Unknown (Pre-extracted),0.0
+density,Structural,Unknown (Pre-extracted),0.0
+volume,Structural,Unknown (Pre-extracted),0.0
+formation_energy_per_atom,Compositional,Unknown (Pre-extracted),0.0
+n_atoms,Compositional,Unknown (Pre-extracted),0.0
+energy_eV,Compositional,Unknown (Pre-extracted),0.0
+energy_per_atom_eV,Compositional,Unknown (Pre-extracted),0.0
+K_GPa,Compositional,Unknown (Pre-extracted),0.0
+G_GPa,Compositional,Unknown (Pre-extracted),0.0
+E_GPa,Compositional,Unknown (Pre-extracted),0.0
+poisson_ratio,Compositional,Unknown (Pre-extracted),0.0
+KG_ratio,Compositional,Unknown (Pre-extracted),0.0
+ductile_brittle,Compositional,Unknown (Pre-extracted),0.0
+mean_element_abundance,Compositional,Unknown (Pre-extracted),0.0
+mean_element_toxicity,Compositional,Unknown (Pre-extracted),0.0
+pugh_ratio,Compositional,Unknown (Pre-extracted),0.0
+debye_proxy,Compositional,Unknown (Pre-extracted),0.0
+volume_per_atom,Structural,Unknown (Pre-extracted),0.0
+energy_per_volume,Structural,Unknown (Pre-extracted),0.0
+K_over_density,Structural,Unknown (Pre-extracted),0.0
+G_over_density,Structural,Unknown (Pre-extracted),0.0
+K_times_G,Compositional,Unknown (Pre-extracted),0.0
+log_volume,Structural,Unknown (Pre-extracted),0.0
+log_density,Structural,Unknown (Pre-extracted),0.0
+log_n_atoms,Compositional,Unknown (Pre-extracted),0.0
+sqrt_K,Compositional,Unknown (Pre-extracted),0.0
+sqrt_G,Compositional,Unknown (Pre-extracted),0.0
+formation_x_hull,Compositional,Unknown (Pre-extracted),0.0
+energy_stability,Compositional,Unknown (Pre-extracted),0.0
+hull_sq,Compositional,Unknown (Pre-extracted),0.0
+form_energy_sq,Compositional,Unknown (Pre-extracted),0.0
+K_G_diff,Compositional,Unknown (Pre-extracted),0.0
+vol_density,Structural,Unknown (Pre-extracted),0.0
+K_per_atom,Compositional,Unknown (Pre-extracted),0.0
+G_per_atom,Compositional,Unknown (Pre-extracted),0.0
+vol_per_atom_sq,Structural,Unknown (Pre-extracted),0.0
+K_G_ratio_sq,Compositional,Unknown (Pre-extracted),0.0
+bandgap_sq,Compositional,Unknown (Pre-extracted),0.0
+bandgap_x_hull,Compositional,Unknown (Pre-extracted),0.0
+bandgap_x_density,Structural,Unknown (Pre-extracted),0.0
+log_bandgap,Compositional,Unknown (Pre-extracted),0.0
+formula_count,Compositional,Unknown (Pre-extracted),0.0
+density_vs_form_mu,Structural,Unknown (Pre-extracted),0.0
+vol_vs_form_mu,Structural,Unknown (Pre-extracted),0.0
+energy_vs_form_mu,Compositional,Unknown (Pre-extracted),0.0
+hull_vs_form_min,Compositional,Unknown (Pre-extracted),0.0
+K_vs_form_mu,Compositional,Unknown (Pre-extracted),0.0
+density_rank,Structural,Unknown (Pre-extracted),0.0
+energy_rank,Compositional,Unknown (Pre-extracted),0.0
+hull_rank,Compositional,Unknown (Pre-extracted),0.0
+bg_vs_form_mu,Compositional,Unknown (Pre-extracted),0.0
+cif_v3_c3_a,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_b,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_c,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_al,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_be,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_ga,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_vol,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_dens,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_n,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_vpa,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_ani_ab,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_ani_ac,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_ani_bc,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_angle_dev,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_en_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_en_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_en_rng,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_ar_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_ar_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_am_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_am_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_Z_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_Z_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_Z_max,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_n_elem,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_pack,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_n_li,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_frac,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_pvol,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dmin,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dmu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dsd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_d25,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_cn_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_cn_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_cn_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_bl_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_bl_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_bl_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_anion_bl_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_anion_bl_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_anion_bl_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_n_anion_bonds,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_distortion_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_distortion_max,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_esite_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_esite_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_esite_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_bottleneck_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_bottleneck_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_voro_face_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_voro_face_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_voro_li_faces,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dim,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dim_1d,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dim_2d,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_dim_3d,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_anion_dmin,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_anion_dmu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_anion_dsd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_n_anions,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_anion_frac,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_cn_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_cn_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_bl_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_bl_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_bl_min,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_short_bonds,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_sg,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_cs,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_pg,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_wyckoff_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v3_c3_li_wyckoff_max,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_a,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_b,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_c,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_al,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_be,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_ga,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_vol,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_dens,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_n,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_vpa,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_ani_ab,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_ani_ac,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_ani_bc,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_en_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_en_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_en_max,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_en_min,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_en_rng,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_ar_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_ar_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_am_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_am_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_Z_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_Z_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_Z_max,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_n_elem,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_pack,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_n_li,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_frac,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_pvol,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_dmin,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_dmu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_dsd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_cn_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_cn_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_bl_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_bl_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_li_bl_min,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_cn_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_cn_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_cn_max,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_bl_mu,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_bl_sd,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_bl_min,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_short_bonds,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_long_bonds,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_sg,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_cs,Structural,Unknown (Pre-extracted),0.0
+cif_v2_c2_pg,Structural,Unknown (Pre-extracted),0.0
+cif_lat_a,Structural,Unknown (Pre-extracted),0.0
+cif_lat_b,Structural,Unknown (Pre-extracted),0.0
+cif_lat_c,Structural,Unknown (Pre-extracted),0.0
+cif_lat_alpha,Structural,Unknown (Pre-extracted),0.0
+cif_lat_beta,Structural,Unknown (Pre-extracted),0.0
+cif_lat_gamma,Structural,Unknown (Pre-extracted),0.0
+cif_lat_volume,Structural,Unknown (Pre-extracted),0.0
+cif_density,Structural,Unknown (Pre-extracted),0.0
+cif_packing_fraction,Structural,Unknown (Pre-extracted),0.0
+cif_mean_en,Structural,Unknown (Pre-extracted),0.0
+cif_std_en,Structural,Unknown (Pre-extracted),0.0
+cif_mean_radius,Structural,Unknown (Pre-extracted),0.0
+cif_std_radius,Structural,Unknown (Pre-extracted),0.0
+cif_mean_mass,Structural,Unknown (Pre-extracted),0.0
+cif_std_mass,Structural,Unknown (Pre-extracted),0.0
+cif_mean_cn,Structural,Unknown (Pre-extracted),0.0
+cif_std_cn,Structural,Unknown (Pre-extracted),0.0
+cif_mean_bond_length,Structural,Unknown (Pre-extracted),0.0
+cif_std_bond_length,Structural,Unknown (Pre-extracted),0.0
+cif_spacegroup,Structural,Unknown (Pre-extracted),0.0
+cif_crystal_system,Structural,Unknown (Pre-extracted),0.0
+cif_li_count,Structural,Unknown (Pre-extracted),0.0
+cif_li_fraction,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum Number,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum Number,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range Number,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean Number,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev Number,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode Number,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum MendeleevNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum MendeleevNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range MendeleevNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean MendeleevNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev MendeleevNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode MendeleevNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum AtomicWeight,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum AtomicWeight,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range AtomicWeight,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean AtomicWeight,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev AtomicWeight,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode AtomicWeight,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum MeltingT,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum MeltingT,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range MeltingT,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean MeltingT,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev MeltingT,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode MeltingT,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum Column,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum Column,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range Column,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean Column,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev Column,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode Column,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum Row,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum Row,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range Row,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean Row,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev Row,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode Row,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum CovalentRadius,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum CovalentRadius,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range CovalentRadius,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean CovalentRadius,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev CovalentRadius,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode CovalentRadius,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum Electronegativity,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum Electronegativity,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range Electronegativity,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean Electronegativity,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev Electronegativity,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode Electronegativity,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NsValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NsValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NsValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NsValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NsValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NsValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NpValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NpValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NpValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NpValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NpValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NpValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NdValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NdValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NdValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NdValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NdValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NdValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NfValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NfValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NfValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NfValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NfValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NfValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NValence,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NsUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NsUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NsUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NsUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NsUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NsUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NpUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NpUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NpUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NpUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NpUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NpUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NdUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NdUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NdUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NdUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NdUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NdUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NfUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NfUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NfUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NfUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NfUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NfUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum NUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum NUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range NUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean NUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev NUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode NUnfilled,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum GSvolume_pa,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum GSvolume_pa,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData range GSvolume_pa,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean GSvolume_pa,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev GSvolume_pa,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode GSvolume_pa,Structural,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum GSbandgap,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum GSbandgap,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range GSbandgap,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean GSbandgap,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev GSbandgap,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode GSbandgap,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum GSmagmom,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum GSmagmom,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range GSmagmom,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean GSmagmom,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev GSmagmom,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode GSmagmom,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData minimum SpaceGroupNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData maximum SpaceGroupNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData range SpaceGroupNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mean SpaceGroupNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData avg_dev SpaceGroupNumber,Compositional,Unknown (Pre-extracted),0.0
+magpie_MagpieData mode SpaceGroupNumber,Compositional,Unknown (Pre-extracted),0.0
+comp_form_num_elements,Compositional,Unknown (Pre-extracted),0.0
+comp_form_mean_en,Compositional,Unknown (Pre-extracted),0.0
+comp_form_mean_mass,Compositional,Unknown (Pre-extracted),0.0
+comp_form_mean_valence,Compositional,Unknown (Pre-extracted),0.0
+comp_form_max_en,Compositional,Unknown (Pre-extracted),0.0
+comp_form_min_en,Compositional,Unknown (Pre-extracted),0.0
+comp_form_max_mass,Compositional,Unknown (Pre-extracted),0.0
+comp_form_min_mass,Compositional,Unknown (Pre-extracted),0.0
+comp_form_li_fraction,Compositional,Unknown (Pre-extracted),0.0

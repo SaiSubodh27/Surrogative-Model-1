@@ -1,0 +1,11 @@
+feature_name,group,perm_importance,shap_importance,rank,interpretation
+density,Structural,-0.001401658660694105,0.19229179455002546,1,Impacts thermodynamic/bonding landscape
+volume_per_atom,Structural,0.0016416766749967505,0.08496412420120987,2,Impacts geometric barrier
+magpie_MagpieData mean Row,Compositional,0.005424710479909845,0.040892100686427554,3,Impacts thermodynamic/bonding landscape
+G_per_atom,Compositional,3.682633185584372e-05,0.0347334918565307,4,Impacts thermodynamic/bonding landscape
+magpie_MagpieData mean NsValence,Compositional,-0.0013668008667359732,0.029864232451116277,5,Impacts thermodynamic/bonding landscape
+magpie_MagpieData mean NpUnfilled,Compositional,0.0001613071946278133,0.02311850302723987,6,Impacts thermodynamic/bonding landscape
+magpie_MagpieData avg_dev MendeleevNumber,Compositional,-0.0014389780129200336,0.020371746693095265,7,Impacts thermodynamic/bonding landscape
+energy_per_volume,Structural,-0.001215926742727369,0.02025618915766154,8,Impacts geometric barrier
+magpie_MagpieData maximum CovalentRadius,Compositional,0.0048250901648916765,0.02001296143725792,9,Impacts thermodynamic/bonding landscape
+magpie_MagpieData avg_dev AtomicWeight,Compositional,0.0005156059041992566,0.019390267246299484,10,Impacts thermodynamic/bonding landscape

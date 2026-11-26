@@ -1,0 +1,5 @@
+id,name,status,reliability,worst_default_fraction,formula,Ea_eV,log10_A,base_sigma_S_cm,corrected_sigma_S_cm,base_features_defaulted,model_A_features_defaulted,details_json
+LLZO_cubic_demo,Li7La3Zr2O12,ok,PROVISIONAL,0.3294,Li7La3Zr2O12,0.3544657171013904,5.000000914421792,0.1019271941721172,0.001244917074097606,113,89,Ionic_Conductivity_Predictor\prediction_details\LLZO_cubic_demo_details.json
+Li3PO4_demo,Li3PO4,ok,OK,0.1895,Li3PO4,0.21150866619771272,5.000000909188882,26.592821048563447,9.47784817330583e-06,65,41,Ionic_Conductivity_Predictor\prediction_details\Li3PO4_demo_details.json
+Na3PS4_demo,Na3PS4,ok,PROVISIONAL,0.2595,Na3PS4,0.3614910190075517,5.000000909271058,0.0775421576495767,6.779188371163813e-05,89,65,Ionic_Conductivity_Predictor\prediction_details\Na3PS4_demo_details.json
+LGPS_demo,Li10GeP2S12,ok,OK,0.1924,Li10Ge(PS6)2,0.22444080481476608,5.000000897131164,16.07555622133004,1.6466872663761651,66,42,Ionic_Conductivity_Predictor\prediction_details\LGPS_demo_details.json

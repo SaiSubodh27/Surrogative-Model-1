@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit-learn
+joblib
+pymatgen
+matminer
+lightgbm
+xgboost
+catboost

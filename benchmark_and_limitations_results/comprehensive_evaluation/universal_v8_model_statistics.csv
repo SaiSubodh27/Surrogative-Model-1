@@ -1,0 +1,29 @@
+Category,Group,Model,Count,MAE,RMSE,R2,Pct_05,Pct_10
+OVERALL,All 32 Materials,Model 1: Base Surrogate,29,4.239,4.977,-0.719,10.3,13.8
+OVERALL,All 32 Materials,Model 2: V6 Corrector,29,3.279,3.8,-0.002,0.0,3.4
+OVERALL,All 32 Materials,Model 3: Legacy V8 (Li-Only),32,3.427,4.443,-0.403,9.4,15.6
+OVERALL,All 32 Materials,Model 4: Universal V8 (Upgraded),32,3.92,4.735,-0.593,6.2,12.5
+Mobile Ion,Ag+,Model 1: Base Surrogate,3,1.814,2.186,-1.437,33.3,33.3
+Mobile Ion,Ag+,Model 2: V6 Corrector,3,3.193,3.487,-5.199,0.0,0.0
+Mobile Ion,Ag+,Model 3: Legacy V8 (Li-Only),3,3.149,3.52,-5.318,0.0,0.0
+Mobile Ion,Ag+,Model 4: Universal V8 (Upgraded),3,5.202,5.388,-13.797,0.0,0.0
+Mobile Ion,F-,Model 1: Base Surrogate,0,,,,0.0,0.0
+Mobile Ion,F-,Model 2: V6 Corrector,0,,,,0.0,0.0
+Mobile Ion,F-,Model 3: Legacy V8 (Li-Only),1,1.463,1.463,0.0,0.0,0.0
+Mobile Ion,F-,Model 4: Universal V8 (Upgraded),1,6.952,6.952,0.0,0.0,0.0
+Mobile Ion,H+,Model 1: Base Surrogate,4,6.168,6.827,-29.14,0.0,0.0
+Mobile Ion,H+,Model 2: V6 Corrector,4,3.234,3.465,-6.764,0.0,0.0
+Mobile Ion,H+,Model 3: Legacy V8 (Li-Only),4,5.558,5.665,-19.751,0.0,0.0
+Mobile Ion,H+,Model 4: Universal V8 (Upgraded),4,7.226,7.332,-33.762,0.0,0.0
+Mobile Ion,Li+,Model 1: Base Surrogate,12,4.75,5.158,-3.726,0.0,8.3
+Mobile Ion,Li+,Model 2: V6 Corrector,12,2.5,2.746,-0.34,0.0,8.3
+Mobile Ion,Li+,Model 3: Legacy V8 (Li-Only),14,2.099,2.476,-0.134,14.3,21.4
+Mobile Ion,Li+,Model 4: Universal V8 (Upgraded),14,2.413,2.947,-0.607,14.3,21.4
+Mobile Ion,Na+,Model 1: Base Surrogate,5,4.123,4.749,-82.245,0.0,0.0
+Mobile Ion,Na+,Model 2: V6 Corrector,5,2.502,2.555,-23.099,0.0,0.0
+Mobile Ion,Na+,Model 3: Legacy V8 (Li-Only),5,1.313,1.602,-8.479,20.0,40.0
+Mobile Ion,Na+,Model 4: Universal V8 (Upgraded),5,6.032,6.582,-158.919,0.0,20.0
+Mobile Ion,O2-,Model 1: Base Surrogate,5,3.042,4.138,-1.834,40.0,40.0
+Mobile Ion,O2-,Model 2: V6 Corrector,5,6.013,6.496,-5.985,0.0,0.0
+Mobile Ion,O2-,Model 3: Legacy V8 (Li-Only),5,8.117,8.55,-11.099,0.0,0.0
+Mobile Ion,O2-,Model 4: Universal V8 (Upgraded),5,2.006,2.4,0.046,0.0,0.0

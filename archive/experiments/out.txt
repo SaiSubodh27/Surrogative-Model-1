@@ -1,0 +1,2 @@
+ERROR: The number of features in data (343) is not the same as it was in training data (312).
+You can set ``predict_disable_shape_check=true`` to discard this error, but please be aware what you are doing.

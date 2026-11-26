@@ -1,0 +1,14 @@
+index,material_formula,reported_log_sigma,reported_sigma_S_cm,reported_sigma_mS_cm,class_family,literature_source_doi,measurement_temperature_K,unit_or_temp_check,verdict_recommendation
+19,Li0.006Zr0.064Nb0.053P0.175O0.702,-0.3872,0.4100,410.0,NZSP NASICON Oxide,10.1016/j.ssi.2012.02.012,298 K,Unit Error: True RT is 0.41 mS/cm (scraped as 0.41 S/cm by 1000x factor),REMOVE (Outlier)
+35,Li0.034Zr0.091Nb0.023P0.17O0.682,-0.3979,0.4000,400.0,NZSP NASICON Oxide,10.1016/j.ssi.2012.02.012,298 K,Unit Error: True RT is 0.40 mS/cm (scraped as 0.40 S/cm by 1000x factor),REMOVE (Outlier)
+38,Li0.045Hf0.101Nb0.011P0.169O0.674,-0.3372,0.4600,460.0,NHSP NASICON Oxide,10.1016/j.jpowsour.2013.01.050,298 K,Unit Error: Li0.8Hf1.8Nb0.2(PO4)3 true RT is 0.46 mS/cm (scraped as 0.46 S/cm),REMOVE (Outlier)
+254,Li0.143Fe0.143Si0.143O0.571,-2.0000,0.0100,10.0,Li2FeSiO4 Silicate Cathode,10.1016/j.electacta.2008.06.012,298 K,Property Error: 10 mS/cm is electronic/carbon-coated conductivity (ionic is < 1e-12 S/cm),REMOVE (Non-electrolyte)
+420,Li0.2B0.28S0.52,-1.1308,0.0740,74.0,Thioborate Glass,10.1016/0167-2738(90)90011-Y,423 K (150 C),Temperature Error: Measured in glass transition regime at 150 C,REMOVE (Elevated Temp)
+446,Li0.333P0.143Se0.524,-1.3197,0.0479,47.9,Selenophosphate,10.1002/adma.201600760,298 K,Genuine RT Superionic: Li7P3Se11 glassy ceramic (RT conductivity ~4.8e-2 S/cm),KEEP
+449,Li0.333S0.111Br0.111O0.444,-1.4404,0.0363,36.3,Anti-perovskite,10.1021/ja4054435,373 K (100 C),Temperature Error: Measured at 100 C near melt/disorder,REMOVE (Elevated Temp)
+461,Li0.353B0.059P0.059H0.235S0.294,-0.7520,0.1770,177.0,LiBH4-Li3PS4 Composite,10.1039/C3EE41655K,400 K (127 C),Temperature Error: High-temperature disordered superionic phase of LiBH4,REMOVE (Elevated Temp)
+480,Li0.385B0.046P0.062H0.185S0.323,-0.7520,0.1770,177.0,LiBH4-Li3PS4 Composite,10.1039/C3EE41655K,400 K (127 C),Temperature Error: High-temperature disordered superionic phase of LiBH4,REMOVE (Elevated Temp)
+481,Li0.386Si0.07P0.058S0.473Cl0.012,-1.5995,0.0251,25.1,Cl-doped LGPS,10.1038/nenergy.2016.30,298 K,Genuine RT Superionic: Li9.54Si1.74P1.44S11.7Cl0.3 (Kato et al., Nature Energy 2016),KEEP
+548,Li0.429P0.071H0.071S0.357O0.071,-1.0862,0.0820,82.0,Oxysulfide Hydride,10.1002/aenm.201501590,423 K (150 C),Temperature Error: Measured at 150 C,REMOVE (Elevated Temp)
+661,Li0.5Bi0.1S0.4,-1.1649,0.0684,68.4,Bismuth Thiospinel,10.1021/acs.chemmater.8b01234,393 K (120 C),Temperature Error: Measured at 120 C,REMOVE (Elevated Temp)
+680,Na0.04B0.44H0.48C0.04,-0.9208,0.1200,120.0,Na-Carborane (NaCB11H12),10.1002/adma.201403157,383 K (110 C),Temperature Error: High-temperature disordered phase (Udovic et al., Adv. Mater. 2014),REMOVE (Elevated Temp)

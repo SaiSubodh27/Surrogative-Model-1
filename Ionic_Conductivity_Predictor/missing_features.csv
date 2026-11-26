@@ -1,0 +1,434 @@
+column,expected_by,status,category,how_to_obtain,training_median,Ea_gain_pct,ModelA_gain_pct
+cif_v3_c3_li_dim,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.0,9.547,0.91
+cif_v3_c3_li_cn_min,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",15.0,4.026,0.076
+cif_v3_c3_li_cn_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",15.937500000000004,2.68,0.126
+cif_v3_c3_bl_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.5410325937188669,2.567,0.051
+cif_v3_c3_bottleneck_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.1420241905378568,1.544,0.002
+cif_v3_c3_li_anion_bl_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.5861628387757705,1.283,0.004
+density_vs_form_mu,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0,1.187,0.0
+cif_v3_c3_bottleneck_min,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,1.138,0.007
+cif_v3_c3_li_distortion_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.1292169631369643,1.006,0.001
+cif_v3_c3_cn_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",1.6137760211911845,0.823,0.0
+K_GPa,Ea_ensemble+Model_A,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,122.605,0.801,0.001
+cif_v3_c3_bl_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.7477153513939347,0.776,0.001
+cif_v3_c3_li_anion_bl_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.5306437021456396,0.717,0.0
+cif_v3_c3_li_bl_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.4969483826623067,0.613,0.033
+cif_v3_c3_li_esite_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.8477635360317459,0.583,0.001
+cif_v2_c2_long_bonds,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,206.47895791583144,0.583,0.001
+cif_v2_c2_li_cn_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,15.937500000000004,0.572,0.087
+cif_v3_c3_li_distortion_max,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.1425866403141645,0.563,0.0
+cif_v3_c3_anion_dsd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.7461999537652259,0.549,0.002
+cif_v3_c3_cn_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",15.10213789772908,0.518,0.042
+cif_v3_c3_anion_dmin,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.553155507298124,0.511,0.013
+cif_v3_c3_li_dsd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.9876466524775066,0.498,0.127
+cif_v3_c3_angle_dev,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",9.949898138527056,0.495,0.0
+energy_per_volume,Ea_ensemble,MISSING,ML-potential energy,Computed with --mlip chgnet|m3gnet.,-0.5794112464870389,0.491,0.0
+cif_v2_c2_bl_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.5410325937188669,0.483,0.0
+cif_v3_c3_li_d25,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",3.5141464693201563,0.461,0.001
+cif_v3_c3_anion_dmu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",3.4594183652050634,0.453,0.001
+cif_v3_c3_li_bl_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.808487222943797,0.445,0.043
+cif_v3_c3_li_esite_min,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",97.59281275902232,0.392,0.0
+G_per_atom,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,1.5425930428173098,0.385,0.0
+cif_v3_c3_anion_frac,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.5760368663594473,0.385,0.047
+cif_v2_c2_cn_max,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,18.0,0.385,0.002
+K_G_diff,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,60.30239478957916,0.369,0.0
+cif_v3_c3_n_anion_bonds,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",46.50000000000003,0.359,0.0
+cif_v3_c3_pg,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",585.0,0.356,0.0
+formation_x_hull,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",-0.1094126294539713,0.32,0.0
+energy_above_hull,Ea_ensemble+Model_A,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.047134039943728,0.319,0.0
+density_rank,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.7777777777777778,0.319,0.0
+cif_v3_c3_li_dmu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",4.444227316054724,0.307,0.006
+cif_v3_c3_li_esite_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",99.22427420578197,0.293,0.0
+formation_energy_per_atom,Ea_ensemble+Model_A,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",-2.43282125998754,0.268,0.001
+E_GPa,Ea_ensemble+Model_A,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,143.92239478957916,0.267,0.0
+G_GPa,Ea_ensemble+Model_A,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,55.46760521042084,0.262,0.013
+cif_v3_c3_sg,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",9.0,0.258,0.0
+comp_form_mean_valence,Ea_ensemble+Model_A,MISSING,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.9555555555555556,0.247,0.001
+cif_mean_bond_length,Ea_ensemble+Model_A,MISSING,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",2.74799090288623,0.236,0.012
+K_times_G,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,6809.294751002004,0.214,0.0
+bandgap_x_hull,Ea_ensemble,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,0.0484877443249208,0.209,0.0
+cif_v2_c2_pg,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,771.0,0.209,0.031
+G_over_density,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,15.388533694593455,0.193,0.0
+band_gap,Ea_ensemble+Model_A,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,1.647502104208416,0.19,0.0
+cif_v2_c2_sg,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,7.5000000000000275,0.19,0.0
+cif_v3_c3_li_cn_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.4714045207910317,0.186,0.001
+energy_vs_form_mu,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0,0.185,0.0
+cif_std_bond_length,Ea_ensemble+Model_A,MISSING,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.545370331291501,0.175,0.0
+vol_vs_form_mu,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0,0.168,0.0
+sqrt_K,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,11.072713822046282,0.167,0.0
+K_per_atom,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,3.406338854677124,0.16,0.0
+poisson_ratio,Ea_ensemble+Model_A,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,0.2919739478957916,0.153,0.0
+cif_v2_c2_cn_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,1.6137760211911845,0.15,0.0
+volume_change_pct,Ea_ensemble+Model_A,MISSING,other DB fields,"Database field (MP/Matterverse) or element-property tables (abundance, toxicity).",0.0,0.148,0.0
+cif_v3_c3_short_bonds,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",144.0,0.148,0.008
+cif_std_cn,Ea_ensemble+Model_A,MISSING,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",1.6130842558051737,0.147,0.0
+cif_v2_c2_cn_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,15.10213789772908,0.146,0.0
+energy_stability,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",-6.276290210101646,0.142,0.0
+bg_vs_form_mu,Ea_ensemble,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,0.0,0.138,0.0
+hull_vs_form_min,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0031425235230984,0.133,0.0
+bandgap_x_density,Ea_ensemble,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,5.474557028269008,0.13,0.0
+energy_per_atom_eV,Ea_ensemble+Model_A,MISSING,ML-potential energy,Computed with --mlip chgnet|m3gnet.,-6.609423947895792,0.127,0.0
+cif_v2_c2_bl_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,2.7477153513939347,0.125,0.001
+K_vs_form_mu,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0,0.121,0.0
+debye_proxy,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,5.904079007486029,0.113,0.0
+energy_eV,Ea_ensemble+Model_A,MISSING,ML-potential energy,Computed with --mlip chgnet|m3gnet.,-203.30501312625248,0.112,0.0
+form_energy_sq,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",5.918620313222924,0.104,0.0
+cif_v2_c2_li_bl_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.4969483826623067,0.104,0.0
+mean_element_abundance,Ea_ensemble+Model_A,MISSING,other DB fields,"Database field (MP/Matterverse) or element-property tables (abundance, toxicity).",3.75,0.095,0.0
+formula_count,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",4.0,0.095,0.0
+cif_v3_c3_li_wyckoff_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.0,0.095,0.001
+cif_v2_c2_li_dsd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.9876466524775066,0.083,0.0
+cif_mean_cn,Ea_ensemble+Model_A,MISSING,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",15.071428571428571,0.082,0.0
+energy_rank,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.7777777777777778,0.075,0.0
+cif_v2_c2_li_bl_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,2.808487222943797,0.074,0.0
+hull_rank,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.7909068325615709,0.072,0.0
+thermal_stability,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0,0.067,0.0
+hull_sq,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0022216258667919,0.061,0.0
+cif_v2_c2_li_cn_sd,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.4714045207910317,0.055,0.0
+pugh_ratio,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,2.072787157669199,0.054,0.0
+cif_v3_c3_n_anions,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",18.0,0.042,0.0
+mean_element_toxicity,Ea_ensemble+Model_A,MISSING,other DB fields,"Database field (MP/Matterverse) or element-property tables (abundance, toxicity).",1.5,0.04,0.0
+cif_v2_c2_li_dmu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,4.444227316054724,0.039,0.0
+KG_ratio,Ea_ensemble+Model_A,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,2.07,0.036,0.0
+K_over_density,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,34.85815849220176,0.028,0.0
+log_bandgap,Ea_ensemble,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,0.4998649980316631,0.026,0.0
+sqrt_G,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,7.447656691227792,0.025,0.0
+cif_v2_c2_short_bonds,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,144.0,0.025,0.0
+cif_v3_c3_li_dim_1d,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,0.022,0.054
+bandgap_sq,Ea_ensemble,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,2.7142743901703383,0.021,0.0
+cif_v3_c3_li_wyckoff_max,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.0,0.009,0.0
+cif_v3_c3_cs,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.0,0.007,0.0
+cif_v3_c3_li_dim_2d,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,0.006,0.0
+K_G_ratio_sq,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,4.2849,0.004,0.0
+cif_v2_c2_cs,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,2.0,0.004,0.0
+electronic_conductivity_category,Ea_ensemble,MISSING,electronic (band gap),Materials Project lookup or a band-gap surrogate model.,2.0,0.003,0.0
+estimated_voltage_window_eV,Ea_ensemble+Model_A,MISSING,other DB fields,"Database field (MP/Matterverse) or element-property tables (abundance, toxicity).",4.0,0.003,0.0
+cif_crystal_system,Ea_ensemble+Model_A,MISSING,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",2.0,0.003,0.0
+ductile_brittle,Ea_ensemble,MISSING,elastic,Materials Project elastic data or an ML-potential elastic tensor.,1.0,0.001,0.0
+is_stable,Ea_ensemble,MISSING,thermodynamic / DB-relative,"Materials Project entry (hull, formation energy); *_rank, *_vs_form_mu and formula_count need the training table.",0.0,0.0,0.0
+cif_v3_c3_voro_face_mu,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,0.0,0.0
+cif_v3_c3_voro_face_min,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,0.0,0.0
+cif_v3_c3_voro_li_faces,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,0.0,0.0
+cif_v3_c3_li_dim_3d,Ea_ensemble+Model_A,MISSING,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.0,0.0,0.0
+diffusion_coefficient_300K,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,81.823
+mean_barrier,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,3.626
+max_barrier,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,0.421
+num_hops,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,0.47
+time_seconds,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,0.0
+critical_element_fraction,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,0.0
+recycling_complexity,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,0.0
+byproduct_risk_score,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,0.0
+li_transference_number,Model_A,MISSING,simulation output (Model A only),Output of an MD/NEB/transport simulation. Not derivable from a CIF; Model A cannot run without it (retrain A on CIF-derivable features).,,0.0,11.005
+density,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",3.2671599966750557,4.051,0.028
+cif_v3_c3_dens,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",3.267160001665092,2.561,0.006
+cif_v3_c3_n_li,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",5.0,1.218,0.0
+cif_v2_c2_dens,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,3.267160001665092,1.103,0.067
+log_density,Ea_ensemble,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",1.18392081722694,1.081,0.0
+magpie_MagpieData_mean_Row,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.4166666666666665,0.991,0.016
+cif_v3_c3_li_frac,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.1538461538461538,0.927,0.0
+cif_v3_c3_a,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",6.0083842283366735,0.782,0.012
+magpie_MagpieData_mean_GSvolume_pa,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,12.255744545313089,0.579,0.002
+magpie_MagpieData_avg_dev_GSvolume_pa,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,3.79988948543533,0.578,0.011
+magpie_MagpieData_mean_SpaceGroupNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,98.4,0.529,0.0
+volume_per_atom,Ea_ensemble,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",11.42233520236027,0.445,0.0
+cif_v3_c3_b,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",7.394401442074147,0.418,0.0
+magpie_MagpieData_maximum_CovalentRadius,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,139.0,0.399,0.0
+magpie_MagpieData_avg_dev_NpUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.938358847324278,0.369,0.0
+magpie_MagpieData_mean_NpUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.3875000000000006,0.367,0.0
+cif_v3_c3_be,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",90.0,0.329,0.0
+magpie_MagpieData_avg_dev_SpaceGroupNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,96.9946492271106,0.32,0.0
+magpie_MagpieData_range_CovalentRadius,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,73.0,0.302,0.0
+cif_v3_c3_ar_sd,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.3927001340847355,0.29,0.0
+cif_v3_c3_vpa,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",11.40304342874739,0.283,0.001
+cif_v3_c3_ar_mu,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",0.9131286563025044,0.28,0.019
+magpie_MagpieData_avg_dev_MendeleevNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,26.96938775510204,0.273,0.0
+cif_v3_c3_c,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",9.637798428777556,0.253,0.002
+magpie_MagpieData_avg_dev_NpValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.814744801512288,0.248,0.0
+magpie_MagpieData_avg_dev_MeltingT,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,490.4269701726846,0.246,0.023
+cif_li_fraction,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.1538461538461538,0.23,0.0
+magpie_MagpieData_mean_MeltingT,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,492.3068028557114,0.223,0.002
+cif_v3_c3_al,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",89.90151907176353,0.216,0.0
+vol_density,Ea_ensemble,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",1261.0765695391349,0.215,0.0
+cif_v3_c3_en_mu,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",2.6276896650443744,0.214,0.008
+cif_v2_c2_li_frac,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.1538461538461538,0.213,0.003
+magpie_MagpieData_avg_dev_Electronegativity,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.9504459509070922,0.213,0.0
+magpie_MagpieData_mean_GSbandgap,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.24375,0.213,0.0
+magpie_MagpieData_mean_NUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.333333333333333,0.196,0.0
+cif_v3_c3_en_sd,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",1.010152866383894,0.19,0.0
+cif_v2_c2_n_li,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,5.0,0.184,0.0
+cif_v3_c3_ga,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",90.0,0.18,0.001
+cif_std_en,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",1.0092972761954413,0.177,0.0
+magpie_MagpieData_avg_dev_AtomicWeight,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,12.45325582771875,0.175,0.0
+cif_packing_fraction,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.4464274284402322,0.169,0.0
+volume,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",361.6785654851817,0.167,0.0
+cif_lat_c,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",9.63993101,0.166,0.0
+magpie_MagpieData_avg_dev_Column,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,5.398154090357448,0.164,0.0
+magpie_MagpieData_avg_dev_Row,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.6122448979591836,0.16,0.0
+cif_v2_c2_a,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,6.0083842283366735,0.154,0.0
+cif_density,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",3.230435895620933,0.153,0.0
+magpie_MagpieData_avg_dev_CovalentRadius,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,30.685,0.151,0.001
+cif_lat_beta,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",90.0,0.15,0.0
+magpie_MagpieData_mean_CovalentRadius,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,91.67857142857144,0.149,0.0
+magpie_MagpieData_mean_GSmagmom,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.6118320493993804e-05,0.148,0.049
+magpie_MagpieData_avg_dev_NValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.7848388794713574,0.147,0.0
+magpie_MagpieData_avg_dev_GSbandgap,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.4101916641879836,0.147,0.009
+cif_lat_volume,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",365.17927797276735,0.14,0.0
+magpie_MagpieData_range_GSvolume_pa,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,11.335,0.139,0.0
+magpie_MagpieData_mean_NValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,5.25,0.138,0.0
+cif_lat_a,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",6.003658,0.135,0.0
+magpie_MagpieData_avg_dev_NUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.9117236015240356,0.131,0.0
+magpie_MagpieData_mean_NpValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.5454545454545454,0.13,0.0
+cif_lat_b,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",7.45653943,0.128,0.0
+magpie_MagpieData_avg_dev_Number,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,5.649382716049383,0.128,0.0
+cif_v3_c3_am_sd,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",16.1785808202927,0.127,0.0
+cif_spacegroup,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",7.0,0.124,0.0
+cif_lat_alpha,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",89.89848379,0.112,0.0
+cif_mean_en,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",2.635945945945945,0.11,0.0
+magpie_MagpieData_mean_NdUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.6464285714285717,0.11,0.001
+magpie_MagpieData_mean_Column,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,11.8,0.106,0.0
+magpie_MagpieData_maximum_GSbandgap,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.625,0.102,0.0
+cif_lat_gamma,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",90.0,0.099,0.001
+magpie_MagpieData_mean_MendeleevNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,65.86666666666667,0.096,0.0
+cif_mean_radius,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.9071428571428574,0.094,0.0
+n_atoms,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",32.0,0.093,0.0
+magpie_MagpieData_avg_dev_NdValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.366700651168045,0.091,0.0
+magpie_MagpieData_mean_NdValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.8273809523809527,0.083,0.0
+cif_v3_c3_n_elem,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",4.0,0.079,0.0
+cif_v2_c2_vpa,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,11.40304342874739,0.079,0.001
+cif_v2_c2_c,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,9.637798428777556,0.076,0.0
+cif_v2_c2_ar_mu,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.9131286563025044,0.076,0.002
+magpie_MagpieData_mean_NsValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.818181818181818,0.076,0.0
+magpie_MagpieData_avg_dev_NdUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.111111111111111,0.075,0.0
+vol_per_atom_sq,Ea_ensemble,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",130.46974789291625,0.072,0.0
+cif_v2_c2_b,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,7.394401442074147,0.071,0.0
+cif_v2_c2_be,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,90.0,0.069,0.0
+cif_v2_c2_al,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,89.90151907176353,0.065,0.0
+cif_v2_c2_en_mu,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,2.6276896650443744,0.058,0.0
+cif_li_count,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",6.0,0.058,0.0
+magpie_MagpieData_maximum_MeltingT,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1941.0,0.057,0.0
+cif_v3_c3_vol,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",361.6785654154236,0.056,0.0
+cif_std_radius,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.3889087296526011,0.056,0.0
+magpie_MagpieData_maximum_NpUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,3.0,0.052,0.0
+cif_v3_c3_am_mu,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",22.30729637916666,0.051,0.0
+cif_mean_mass,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",22.000574375,0.047,0.0
+magpie_MagpieData_range_MeltingT,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1886.2,0.047,0.0
+cif_std_mass,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",16.060065527715786,0.045,0.0
+comp_form_li_fraction,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.1538461538461538,0.044,0.0
+cif_v2_c2_ar_sd,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,0.3927001340847355,0.043,0.0
+magpie_MagpieData_avg_dev_NsUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.2975206611570247,0.043,0.0
+cif_v2_c2_n_elem,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,4.0,0.038,0.0
+magpie_MagpieData_avg_dev_GSmagmom,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,4.78367910294436e-05,0.035,0.0
+comp_form_mean_en,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",2.635945945945946,0.033,0.0
+magpie_MagpieData_maximum_NdUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,5.0,0.032,0.0
+cif_v2_c2_en_sd,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,1.010152866383894,0.031,0.0
+log_volume,Ea_ensemble,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",5.890753299682751,0.03,0.0
+cif_v2_c2_ga,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,90.0,0.03,0.0
+magpie_MagpieData_avg_dev_NsValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.2975206611570248,0.03,0.001
+log_n_atoms,Ea_ensemble,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",3.465735903112227,0.027,0.0
+comp_form_num_elements,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",4.0,0.027,0.0
+magpie_MagpieData_maximum_GSvolume_pa,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,20.44,0.026,0.0
+magpie_MagpieData_maximum_MendeleevNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,87.0,0.024,0.0
+magpie_MagpieData_mean_Electronegativity,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.627689665044375,0.022,0.0
+magpie_MagpieData_maximum_NdValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,6.0,0.022,0.0
+magpie_MagpieData_maximum_GSmagmom,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.000310120689655,0.021,0.0
+magpie_MagpieData_maximum_NValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,8.0,0.02,0.0
+magpie_MagpieData_mean_NsUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.1818181818181818,0.019,0.0
+magpie_MagpieData_range_NdUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,5.0,0.019,0.0
+magpie_MagpieData_range_GSbandgap,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.625,0.019,0.0
+magpie_MagpieData_minimum_GSvolume_pa,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,9.105,0.018,0.0
+magpie_MagpieData_mode_MendeleevNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,87.0,0.017,0.0
+magpie_MagpieData_minimum_MeltingT,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,54.8,0.017,0.0
+cif_v2_c2_am_sd,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,16.1785808202927,0.016,0.001
+magpie_MagpieData_minimum_SpaceGroupNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,12.0,0.016,0.0
+cif_v3_c3_n,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v3_c3),"Original CIF-geometry extractor (Li-site bond lengths, coordination, dimensionality, Voronoi/bottleneck). NOT derivable from M3GNet/CHGNet embeddings; port from the training notebook.",32.0,0.012,0.0
+cif_v2_c2_am_mu,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,22.30729637916666,0.012,0.0
+magpie_MagpieData_minimum_NUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.012,0.0
+comp_form_max_mass,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",55.845,0.012,0.0
+magpie_MagpieData_mode_Number,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,8.0,0.011,0.0
+magpie_MagpieData_mode_Electronegativity,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,3.44,0.011,0.0
+magpie_MagpieData_mode_MeltingT,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,54.8,0.009,0.0
+magpie_MagpieData_range_NpUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,3.0,0.009,0.0
+cif_v2_c2_vol,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,361.6785654154236,0.008,0.0
+magpie_MagpieData_range_SpaceGroupNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,217.0,0.008,0.0
+comp_form_mean_mass,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",22.000574375,0.008,0.0
+magpie_MagpieData_mean_AtomicWeight,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,22.307296379166665,0.007,0.0
+magpie_MagpieData_range_NValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,7.0,0.006,0.0
+magpie_MagpieData_maximum_NUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,5.0,0.006,0.0
+magpie_MagpieData_range_NUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,4.0,0.006,0.0
+magpie_MagpieData_mode_GSvolume_pa,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,9.105,0.006,0.0
+magpie_MagpieData_mean_Number,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,10.62202380952381,0.005,0.0
+magpie_MagpieData_mode_CovalentRadius,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,66.0,0.005,0.0
+magpie_MagpieData_avg_dev_NfValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.004,0.001
+magpie_MagpieData_range_GSmagmom,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.000310120689655,0.004,0.0
+magpie_MagpieData_mean_NfUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.003,0.0
+magpie_MagpieData_minimum_Electronegativity,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.98,0.002,0.0
+magpie_MagpieData_range_NdValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,6.0,0.002,0.0
+cif_v2_c2_n,Ea_ensemble+Model_A,computed,custom CIF geometry (cif_v2_c2),Same as cif_v3_c3 (older feature version); needs the original extractor.,32.0,0.001,0.0
+magpie_MagpieData_maximum_AtomicWeight,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,55.845,0.001,0.0
+magpie_MagpieData_mode_AtomicWeight,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,15.9994,0.001,0.0
+magpie_MagpieData_mode_Column,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,16.0,0.001,0.0
+magpie_MagpieData_maximum_Electronegativity,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,3.44,0.001,0.0
+magpie_MagpieData_mean_NfValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.001,0.001
+magpie_MagpieData_mode_NsUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.001,0.0
+magpie_MagpieData_mode_SpaceGroupNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,12.0,0.001,0.0
+magpie_MagpieData_minimum_Number,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,3.0,0.0,0.0
+magpie_MagpieData_maximum_Number,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,26.0,0.0,0.0
+magpie_MagpieData_range_Number,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,23.0,0.0,0.0
+magpie_MagpieData_minimum_MendeleevNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_range_MendeleevNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,86.0,0.0,0.0
+magpie_MagpieData_minimum_AtomicWeight,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,6.941,0.0,0.0
+magpie_MagpieData_range_AtomicWeight,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,48.904,0.0,0.0
+magpie_MagpieData_minimum_Column,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_maximum_Column,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,16.0,0.0,0.0
+magpie_MagpieData_range_Column,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,15.0,0.0,0.0
+magpie_MagpieData_minimum_Row,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_maximum_Row,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,4.0,0.0,0.0
+magpie_MagpieData_range_Row,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_mode_Row,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_minimum_CovalentRadius,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,66.0,0.0,0.0
+magpie_MagpieData_range_Electronegativity,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.46,0.0,0.0
+magpie_MagpieData_minimum_NsValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_maximum_NsValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_range_NsValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_mode_NsValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_minimum_NpValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_maximum_NpValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,4.0,0.0,0.0
+magpie_MagpieData_range_NpValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,4.0,0.0,0.0
+magpie_MagpieData_mode_NpValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,4.0,0.0,0.0
+magpie_MagpieData_minimum_NdValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_NdValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_minimum_NfValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_maximum_NfValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_range_NfValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_NfValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_minimum_NValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_mode_NValence,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,6.0,0.0,0.0
+magpie_MagpieData_minimum_NsUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_maximum_NsUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_range_NsUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,1.0,0.0,0.0
+magpie_MagpieData_minimum_NpUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_NpUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_minimum_NdUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_NdUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_minimum_NfUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_maximum_NfUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_range_NfUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_avg_dev_NfUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_NfUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_NUnfilled,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,2.0,0.0,0.0
+magpie_MagpieData_minimum_GSbandgap,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_GSbandgap,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_minimum_GSmagmom,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_mode_GSmagmom,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,0.0,0.0,0.0
+magpie_MagpieData_maximum_SpaceGroupNumber,Ea_ensemble+Model_A,computed,Magpie composition stats,Computed (matminer).,229.0,0.0,0.0
+comp_form_max_en,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",3.44,0.0,0.0
+comp_form_min_en,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",0.98,0.0,0.0
+comp_form_min_mass,Ea_ensemble+Model_A,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",6.941,0.0,0.0
+stoich_0-norm,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+stoich_2-norm,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+stoich_3-norm,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+stoich_5-norm,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+stoich_7-norm,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+stoich_10-norm,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_Number,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_Number,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_MendeleevNumber,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_MendeleevNumber,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_AtomicWeight,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_AtomicWeight,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_MeltingT,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_MeltingT,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_Column,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_Column,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_Row,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_Row,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_CovalentRadius,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_CovalentRadius,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_Electronegativity,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_Electronegativity,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NsValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NsValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NpValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NpValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NdValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NdValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NfValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NfValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NValence,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NsUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NsUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NpUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NpUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NdUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NdUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NfUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NfUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_NUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_NUnfilled,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_GSvolume_pa,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_GSvolume_pa,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_GSbandgap,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_GSbandgap,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_GSmagmom,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_GSmagmom,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_range_SpaceGroupNumber,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ep_MagpieData_mean_SpaceGroupNumber,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_avg_s_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_avg_p_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_avg_d_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_avg_f_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_frac_s_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_frac_p_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_frac_d_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vo_frac_f_valence_electrons,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ip_max_ionic_char,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+ip_avg_ionic_char,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+li_fraction,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+n_elements,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+n_sites_ratio,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+sym_spacegroup_num,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+sym_crystal_system_int,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+sym_is_centrosymmetric,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+sym_n_symmetry_ops,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_a,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_b,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_c,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_alpha,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_beta,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_gamma,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+lat_vol,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+vol_per_atom,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+n_li_sites,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+li_site_frac,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+n_sites,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+dens_density,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+dens_vpa,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+dens_packing_fraction,corrector,computed,structure / composition basics,"Computed here; any column still MISSING depends on cutoff/encoding conventions of the original code (bond-length/CN stats, crystal-system code, mean valence).",,0.0,0.0
+cif_v3_c3_li_bl_min,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.9649316570509177,11.699,0.043
+cif_v3_c3_li_dmin,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,3.0024580612642,3.214,0.111
+cif_v3_c3_li_anion_bl_min,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.9649316570509177,2.181,0.0
+cif_v3_c3_pack,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,0.4519525021654522,1.801,0.01
+cif_v2_c2_pack,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,0.4519525021654522,0.793,0.011
+cif_v3_c3_ani_ac,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.607691434894184,0.626,0.001
+cif_v2_c2_li_dmin,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,3.0024580612642,0.542,0.031
+cif_v3_c3_ani_ab,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.06019388678763,0.526,0.0
+cif_v3_c3_bl_min,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.7510072895375406,0.489,0.453
+cif_v2_c2_li_bl_min,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.9649316570509177,0.433,0.0
+cif_v3_c3_li_pvol,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,0.0134151223503733,0.374,0.0
+cif_v3_c3_ani_bc,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.3183282804011016,0.348,0.0
+cif_v2_c2_ani_ab,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.06019388678763,0.177,0.0
+cif_v3_c3_Z_max,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,26.0,0.127,0.0
+cif_v2_c2_bl_min,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.7510072895375406,0.114,0.0
+cif_v3_c3_Z_mu,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,10.62202380952381,0.105,0.001
+cif_v2_c2_ani_ac,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.607691434894184,0.102,0.0
+cif_v2_c2_ani_bc,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,1.3183282804011016,0.089,0.0
+cif_v2_c2_li_pvol,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,0.0134151223503733,0.084,0.0
+cif_v3_c3_Z_sd,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,7.382905672524745,0.04,0.0
+cif_v2_c2_Z_max,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,26.0,0.033,0.0
+cif_v2_c2_Z_mu,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,10.62202380952381,0.016,0.0
+cif_v2_c2_Z_sd,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,7.382905672524745,0.015,0.0
+cif_v3_c3_en_rng,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v3_c3),Definition INFERRED from the column name and training distribution (original code not available); verify.,2.46,0.013,0.001
+cif_v2_c2_en_min,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,0.98,0.009,0.0
+cif_v2_c2_en_rng,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,2.46,0.004,0.0
+cif_v2_c2_en_max,Ea_ensemble+Model_A,computed*,custom CIF geometry (cif_v2_c2),Definition INFERRED from the column name and training distribution (original code not available); verify.,3.44,0.003,0.0

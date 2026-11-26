@@ -1,0 +1,220 @@
+{
+  "v5": {
+    "total": 80,
+    "structural": 21,
+    "compositional": 59,
+    "structural_pct": 26.25,
+    "compositional_pct": 73.75,
+    "top_20": [
+      {
+        "feature": "cif_lat_c",
+        "type": "Structural/Physical",
+        "importance": 523.0
+      },
+      {
+        "feature": "cif_lat_b",
+        "type": "Structural/Physical",
+        "importance": 456.0
+      },
+      {
+        "feature": "cif_lat_a",
+        "type": "Structural/Physical",
+        "importance": 455.0
+      },
+      {
+        "feature": "volume_per_atom",
+        "type": "Structural/Physical",
+        "importance": 411.0
+      },
+      {
+        "feature": "cif_lat_alpha",
+        "type": "Structural/Physical",
+        "importance": 369.0
+      },
+      {
+        "feature": "cif_lat_beta",
+        "type": "Structural/Physical",
+        "importance": 368.0
+      },
+      {
+        "feature": "density",
+        "type": "Structural/Physical",
+        "importance": 346.0
+      },
+      {
+        "feature": "cif_lat_gamma",
+        "type": "Structural/Physical",
+        "importance": 333.0
+      },
+      {
+        "feature": "energy_above_hull",
+        "type": "Compositional",
+        "importance": 311.0
+      },
+      {
+        "feature": "formation_x_hull",
+        "type": "Compositional",
+        "importance": 303.0
+      },
+      {
+        "feature": "energy_per_volume",
+        "type": "Structural/Physical",
+        "importance": 292.0
+      },
+      {
+        "feature": "band_gap",
+        "type": "Compositional",
+        "importance": 281.0
+      },
+      {
+        "feature": "G_per_atom",
+        "type": "Compositional",
+        "importance": 243.0
+      },
+      {
+        "feature": "K_per_atom",
+        "type": "Compositional",
+        "importance": 228.0
+      },
+      {
+        "feature": "magpie_MagpieData_mean_SpaceGroupNumber",
+        "type": "Compositional",
+        "importance": 220.0
+      },
+      {
+        "feature": "magpie_MagpieData_avg_dev_NValence",
+        "type": "Compositional",
+        "importance": 209.0
+      },
+      {
+        "feature": "volume_change_pct",
+        "type": "Structural/Physical",
+        "importance": 204.0
+      },
+      {
+        "feature": "K_G_diff",
+        "type": "Compositional",
+        "importance": 197.0
+      },
+      {
+        "feature": "vol_density",
+        "type": "Structural/Physical",
+        "importance": 196.0
+      },
+      {
+        "feature": "magpie_MagpieData_mean_NsValence",
+        "type": "Compositional",
+        "importance": 193.0
+      }
+    ]
+  },
+  "v6": {
+    "total": 81,
+    "structural": 15,
+    "compositional": 66,
+    "structural_pct": 18.51851851851852,
+    "compositional_pct": 81.48148148148148,
+    "top_20": [
+      {
+        "feature": "dens_packing_fraction",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "dens_vpa",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "dens_density",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "n_sites",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "li_site_frac",
+        "type": "Compositional",
+        "importance": 0.0
+      },
+      {
+        "feature": "n_li_sites",
+        "type": "Compositional",
+        "importance": 0.0
+      },
+      {
+        "feature": "vol_per_atom",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_vol",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_gamma",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_beta",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_alpha",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_c",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_b",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "lat_a",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "sym_n_symmetry_ops",
+        "type": "Compositional",
+        "importance": 0.0
+      },
+      {
+        "feature": "sym_is_centrosymmetric",
+        "type": "Compositional",
+        "importance": 0.0
+      },
+      {
+        "feature": "sym_crystal_system_int",
+        "type": "Compositional",
+        "importance": 0.0
+      },
+      {
+        "feature": "sym_spacegroup_num",
+        "type": "Compositional",
+        "importance": 0.0
+      },
+      {
+        "feature": "n_sites_ratio",
+        "type": "Structural/Physical",
+        "importance": 0.0
+      },
+      {
+        "feature": "n_elements",
+        "type": "Compositional",
+        "importance": 0.0
+      }
+    ]
+  }
+}

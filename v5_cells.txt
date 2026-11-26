@@ -1,0 +1,243 @@
+
+--- Cell 1 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 1 — Install Dependencies
+# ════════════════════════════════════════════════════════════
+import sys, subprocess
+
+packages = [
+    'catboost', 'scikit-learn', 'xgboost', 'lightgbm',
+    'optuna', 'tqdm', 'pandas', 'numpy', 'matplotlib',
+    'joblib', 'pymatgen', 'matminer'
+]
+
+print('Installing/Verifying required packages...')
+for p in packages:
+    subprocess.run([sys.executable, '-m', 'pip', 'install', p, '-q'], check=False)
+
+print('✅ All dependencies successfully verified!')
+
+--- Cell 2 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 2 — Imports & Environment Setup
+# ════════════════════════════════════════════════════════════
+import os, sys, time, pathlib, warnings
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import joblib
+from tqdm import tqdm
+
+warnings.filterwarnings('ignore')
+
+from sklearn.preprocessing import LabelEncoder, QuantileTransformer, PowerTransformer
+from sklearn.model_selection import train_test_split, KFold
+from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
+from sklearn.neural_network import MLPRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor, ExtraTreesRegressor
+from sklearn.linear_model import ElasticNetCV, Ridge
+from sklearn.pipeline import Pipeline
+
+import xgboost as xgb
+import lightgbm as lgb
+from catboost import CatBoostRegressor
+
+WORKSPACE = pathlib.Path(r'c:\Users\saisu\OneDrive\Desktop\Surroggative modesl')
+OUT_DIR = WORKSPACE / 'final_models' / 'pretrained_models'
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+CSV_PATH = WORKSPACE / 'datasets' / 'v5_merged_training_dataset.csv'
+
+print(f'✅ Workspace: {WORKSPACE}')
+print(f'✅ Output Models Directory: {OUT_DIR}')
+
+--- Cell 3 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 3 — Load Pre-computed V5 Merged Dataset
+# ════════════════════════════════════════════════════════════
+df_raw = pd.read_csv(CSV_PATH)
+print(f'✅ Loaded pre-computed V5 merged dataset: {df_raw.shape}')
+
+
+--- Cell 4 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 4 — Build full feature matrix  [v5 — all bugs fixed]
+# ════════════════════════════════════════════════════════════
+df = df_raw.copy()
+
+# ── Hard leakage removal ──────────────────────────────────
+LEAKAGE = [
+    'log10_conductivity_300K', 'li_transference_number',
+    'diffusion_coefficient_300K', 'transference_category',
+    'mean_barrier', 'max_barrier', 'num_hops', 'time_seconds',
+    'bulk_modulus_GPa', 'shear_modulus_GPa', 'toughness_B_G_ratio',
+    'critical_element_fraction', 'recycling_complexity', 'byproduct_risk_score',
+    'barrier_spread',
+]
+df.drop(columns=[c for c in LEAKAGE if c in df.columns], inplace=True)
+
+_forbidden = {'log10_conductivity_300K','li_transference_number','mean_barrier','max_barrier'}
+assert not (_forbidden & set(df.columns)), f"Leakage present: {_forbidden & set(df.columns)}"
+
+df = df[(df['min_barrier'] >= 0.01) & (df['min_barrier'] <= 5.0)].copy()
+
+# ── Target: log1p(min_barrier × 10) ──────────────────────
+# Spreads the 0.01–0.3 eV SSE-relevant range vs log(x+0.001)
+df['target']          = np.log1p(df['min_barrier'] * 10)
+df['log_min_barrier'] = np.log(df['min_barrier'] + 1e-3)   # keep for comparison
+
+--- Cell 5 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 5 — Train/test split + scaled copies for MLP
+# ════════════════════════════════════════════════════════════
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Quantile transform for MLP — maps each feature to ~Gaussian
+# This is critical: MLP performs ~0.05 R² worse on raw tabular data
+qt = QuantileTransformer(output_distribution='normal', n_quantiles=500, random_state=42)
+X_tr_qt = qt.fit_transform(X_tr)
+X_te_qt = qt.transform(X_te)
+
+print(f'Train: {X_tr.shape}  |  Test: {X_te.shape}')
+print(f'Scaled (for MLP): {X_tr_qt.shape}')
+
+--- Cell 6 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 6 — Quick sanity check: single LGB with new target
+# Expect ~0.83–0.87 (vs 0.80 in v4)
+# ════════════════════════════════════════════════════════════
+lgb_check = lgb.LGBMRegressor(
+    n_estimators=1200, learning_rate=0.015, max_depth=10,
+    num_leaves=63, min_child_samples=8,
+    subsample=0.8, colsample_bytree=0.8,
+    reg_lambda=0.1, n_jobs=-1, random_state=42, verbose=-1
+)
+lgb_check.fit(X_tr, y_tr,
+    eval_set=[(X_te, y_te)],
+    callbacks=[lgb.early_stopping(50, verbose=False), lgb.log_evaluation(300)])
+
+r2_check = r2_score(y_te, lgb_check.predict(X_te))
+print(f'LGB quick check (new target) → R² = {r2_check:.4f}')
+print(f'(v4 equivalent was 0.8034 — improvement = {r2_check - 0.8034:+.4f})')
+
+--- Cell 7 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 7 — 7-model stacked ensemble  [v5 — bugs fixed]
+#
+# Fixes vs original v5:
+#   1. MLP_MODELS refitted on FULL X_tr after the fold loop
+#      (fold loop leaves them on 80% of train only)
+#   2. Meta-learner: Ridge instead of ElasticNetCV with positive+Lasso
+#      Ridge is stabler and won't zero out MLP weights
+#   3. qt_fold fitted fresh each fold (was correct) — kept as-is
+# ════════════════════════════════════════════════════════════
+import copy
+print('Building 7-model stacked ensemble...')
+print('Runtime: ~35–55 min CPU')
+
+BASE_MODELS = {
+    'lgb': lgb.LGBMRegressor(
+        n_estimators=1500, learning_rate=0.012, max_depth=10,
+        num_leaves=63, min_child_samples=6,
+        subsample=0.85, colsample_bytree=0.8,
+        reg_lambda=0.05, reg_alpha=0.1,
+        n_jobs=-1, random_state=42, verbose=-1),
+
+    'xgb': xgb.XGBRegressor(
+        n_estimators=1200, learning_rate=0.012, max_depth=8,
+        subsample=0.85, colsample_bytree=0.8,
+
+--- Cell 8 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 8 — Diagnostic plots
+# ════════════════════════════════════════════════════════════
+fig, axes = plt.subplots(1, 3, figsize=(16, 5))
+
+# Convert back to eV space for intuitive residuals
+barrier_pred_ev  = (np.expm1(final_preds)) / 10
+barrier_true_ev  = (np.expm1(y_te.values)) / 10
+
+ax = axes[0]
+ax.scatter(barrier_true_ev, barrier_pred_ev, alpha=0.3, s=8, color='royalblue')
+ax.plot([0, 2], [0, 2], 'r--', lw=2)
+ax.set_xlabel('True barrier (eV)'); ax.set_ylabel('Predicted barrier (eV)')
+ax.set_title(f'Barrier space  R²={r2_final:.4f}')
+ax.set_xlim(0, 2); ax.set_ylim(0, 2)
+
+resid = y_te.values - final_preds
+ax = axes[1]
+ax.scatter(final_preds, resid, alpha=0.3, s=8, color='darkorange')
+ax.axhline(0, color='red', lw=2, ls='--')
+ax.set_xlabel('Predicted log1p'); ax.set_ylabel('Residual')
+ax.set_title('Residual plot')
+
+ax = axes[2]
+ax.hist(resid, bins=60, color='steelblue', edgecolor='white', alpha=0.85)
+
+--- Cell 9 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 9.5 — Surrogate Model 2: Predict Pre-exponential Factor (A)
+# ════════════════════════════════════════════════════════════
+print("Training Model 2: Pre-exponential Factor (log10_A)...")
+kB = 8.617333e-5  # eV/K
+
+# 1. Fetch real conductivities where available to calculate true A
+y_cond_real = df_raw.set_index('material_id').loc[X.index, 'log10_conductivity_300K']
+valid_mask = y_cond_real.notna() & np.isfinite(y_cond_real)
+
+X_cond = X[valid_mask]
+y_cond = y_cond_real[valid_mask]
+true_barrier = df_raw.set_index('material_id').loc[X_cond.index, 'min_barrier']
+
+# 2. Reverse Arrhenius to find true log10(A)
+# log10(σ) = log10(A) - Ea / (kB * T * ln(10))
+# log10(A) = log10(σ) + Ea / (kB * T * ln(10))
+true_log10_A = y_cond + true_barrier / (kB * 300 * np.log(10))
+
+# 3. Train Model 2 (LightGBM is fast and robust here)
+model_A = lgb.LGBMRegressor(
+    n_estimators=800, learning_rate=0.015, max_depth=8,
+    num_leaves=31, subsample=0.8, colsample_bytree=0.8,
+    random_state=42, n_jobs=-1, verbose=-1
+)
+
+--- Cell 10 snippets ---
+# ════════════════════════════════════════════════════════════
+# CELL 11 — Save
+# ════════════════════════════════════════════════════════════
+joblib.dump(BASE_MODELS,  str(OUT_DIR / 'v5_base_models.pkl'))
+joblib.dump(MLP_MODELS,   str(OUT_DIR / 'v5_mlp_models.pkl'))
+joblib.dump(meta,         str(OUT_DIR / 'v5_meta_model.pkl'))
+joblib.dump(qt,           str(OUT_DIR / 'v5_quantile_transformer.pkl'))
+joblib.dump(le_dict,      str(OUT_DIR / 'v5_label_encoders.pkl'))
+res.to_csv(str(OUT_DIR   / 'v5_all_predictions.csv'))
+top.to_csv(str(OUT_DIR   / 'v5_top_sse_candidates.csv'))
+
+print('✅ Saved')
+print()
+print('=' * 58)
+print('  v4 → v5 comparison')
+print('=' * 58)
+print(f'  v4 R² = 0.8128  (5 tree models, log(x+0.001) target)')
+print(f'  v5 R² = {r2_final:.4f}  (+ CatBoost + MLP, log1p(x×10) target)')
+print(f'  Δ R²  = {r2_final - 0.8128:+.4f}')
+print('=' * 58)
+if r2_final >= 0.90:
+    print('  🎉 TARGET ACHIEVED!')
+
+--- Cell 11 snippets ---
+# Print testing accuracy metrics for the user
+print(f"R²: {r2_final:.4f}")
+print(f"MAE: {mae_final:.4f}")
+print(f"RMSE: {rmse_final:.4f}")
+
+--- Cell 12 snippets ---
+# Calculate and print Training accuracy (Out-of-Fold)
+train_preds = meta.predict(oof_tr)
+r2_train = r2_score(y_tr, train_preds)
+mae_train = mean_absolute_error(y_tr, train_preds)
+rmse_train = np.sqrt(mean_squared_error(y_tr, train_preds))
+
+print("=== Training Metrics (Out-of-Fold) ===")
+print(f"Training R²: {r2_train:.4f}")
+print(f"Training MAE: {mae_train:.4f}")
+print(f"Training RMSE: {rmse_train:.4f}")

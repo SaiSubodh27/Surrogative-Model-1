@@ -1,0 +1,21 @@
+[
+  "mobile_ion_frac",
+  "li_frac",
+  "na_frac",
+  "avg_chi",
+  "anion_chi",
+  "chi_contrast",
+  "avg_radius",
+  "radius_ratio",
+  "mw",
+  "avg_atomic_weight",
+  "is_sulfide",
+  "is_oxide",
+  "is_halide",
+  "is_oxysulfide",
+  "s_frac",
+  "o_frac",
+  "f_frac",
+  "soft_anion_frac",
+  "hard_anion_frac"
+]
