@@ -1,16 +1,14 @@
-#!/usr/bin/env python3
 """
-================================================================================
-Generator for Official Project Review Document:
-Team Name: Solid State Batteries
-Project Title: System and Method for Screening Crystalline Materials Using Dual Parameter Ionic Conductivity Prediction
-Patent: Computer Science; filed 09/07/2026, published 10/07/2026 u/s 11A
-================================================================================
-Generates:
-1. Solid_State_Batteries_Project_Review_Document.docx
-2. Solid_State_Batteries_Project_Review_Document.pdf
-3. Solid_State_Batteries_Project_Review_Document.md
-================================================================================
+build_full_patent_review_docs.py
+Generates the comprehensive, official Project Internship Review Documents:
+1. Solid_State_Batteries_Project_Review_Document.docx (Microsoft Word)
+2. Solid_State_Batteries_Project_Review_Document.pdf (High-Res ReportLab PDF with headers/footers)
+3. Solid_State_Batteries_Project_Review_Document.md (GitHub Flavored Markdown)
+
+Strictly aligns with the user's published patent application:
+"System and method for screening crystalline solid-electrolyte materials by physics-constrained
+dual-parameter prediction of ionic conductivity from crystallographic structure data"
+(Filed 09/07/2026, Published 10/07/2026 u/s 11A)
 """
 
 import os
@@ -19,492 +17,579 @@ from pathlib import Path
 import docx
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import qn, nsdecls
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
+import reportlab
 from reportlab.lib.pagesizes import letter
-from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether, HRFlowable
-)
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, KeepTogether, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
+from reportlab.pdfgen import canvas
 
-WORKSPACE = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent
+DOCX_OUT = BASE_DIR / "Solid_State_Batteries_Project_Review_Document.docx"
+PDF_OUT = BASE_DIR / "Solid_State_Batteries_Project_Review_Document.pdf"
+MD_OUT = BASE_DIR / "Solid_State_Batteries_Project_Review_Document.md"
 
-# Document Metadata
-TEAM_NAME = "Solid State Batteries"
-PROJECT_TITLE = "System and Method for Screening Crystalline Materials Using Dual Parameter Ionic Conductivity Prediction"
-PATENT_INFO = "Computer Science; filed 09/07/2026, published 10/07/2026 u/s 11A"
-SUBMISSION_DATE = "November 26, 2026"
+TEAM_NAME = "Solid state batteries"
+PATENT_TITLE = "System and method for screening crystalline solid-electrolyte materials by physics-constrained dual-parameter prediction of ionic conductivity from crystallographic structure data"
+SHORT_TITLE = "System and Method for Screening Crystalline Materials Using Dual Parameter Ionic Conductivity Prediction"
+PATENT_METADATA = "Computer Science; Application Filed 09/07/2026, Published 10/07/2026 u/s 11A (The Patents Act, 1970)"
+SUBMISSION_DATE = "November 26, 2026 (EOD Mandatory Submission)"
+DRIVE_URL = "https://drive.google.com/drive/folders/14gKg7GIL3hMllnTtsIy8MNBe9AjpYJym?usp=sharing"
+GITHUB_URL = "https://github.com/SaiSubodh27/Surrogative-Model-1.git"
+HF_URL = "https://huggingface.co/SaiSubodh/IonCast-Solid-State-Batteries"
 
 def set_cell_background(cell, fill_hex):
     tcPr = cell._element.get_or_add_tcPr()
-    shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
+    shd = OxmlElement('w:shd')
+    shd.set(qn('w:val'), 'clear')
+    shd.set(qn('w:color'), 'auto')
+    shd.set(qn('w:fill'), fill_hex)
     tcPr.append(shd)
-
-def set_cell_margins(cell, top=100, bottom=100, left=150, right=150):
-    tcPr = cell._element.get_or_add_tcPr()
-    tcMar = parse_xml(f'<w:tcMar {nsdecls("w")}><w:top w:w="{top}" w:type="dxa"/><w:bottom w:w="{bottom}" w:type="dxa"/><w:left w:w="{left}" w:type="dxa"/><w:right w:w="{right}" w:type="dxa"/></w:tcMar>')
-    tcPr.append(tcMar)
 
 def create_docx(out_path: Path):
     doc = docx.Document()
-
-    # Page Setup - Standard Margins
+    
+    # Set standard margins (0.75 in)
     sections = doc.sections
-    for section in sections:
-        section.top_margin = Inches(0.8)
-        section.bottom_margin = Inches(0.8)
-        section.left_margin = Inches(0.8)
-        section.right_margin = Inches(0.8)
+    for s in sections:
+        s.top_margin = Inches(0.75)
+        s.bottom_margin = Inches(0.75)
+        s.left_margin = Inches(0.75)
+        s.right_margin = Inches(0.75)
 
     # Styles
-    navy = RGBColor(16, 44, 87)
-    slate = RGBColor(53, 95, 142)
+    navy = RGBColor(16, 44, 87)       # #102C57
+    slate = RGBColor(22, 78, 99)      # #164E63
     dark_gray = RGBColor(40, 40, 40)
-
-    # Header / Title Block
-    p_title = doc.add_paragraph()
+    
+    # Title Banner Table
+    banner_table = doc.add_table(rows=1, cols=1)
+    banner_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    cell = banner_table.rows[0].cells[0]
+    set_cell_background(cell, "0F172A") # slate-900
+    
+    p_badge = cell.paragraphs[0]
+    p_badge.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r_badge = p_badge.add_run("OFFICIAL PROJECT INTERNSHIP REVIEW DOCUMENT & PATENT SPECIFICATION")
+    r_badge.font.name = "Arial"
+    r_badge.font.size = Pt(9.5)
+    r_badge.font.bold = True
+    r_badge.font.color.rgb = RGBColor(56, 189, 248) # sky-400
+    
+    p_team = cell.add_paragraph()
+    p_team.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r_team = p_team.add_run(f"TEAM: {TEAM_NAME.upper()}")
+    r_team.font.name = "Arial"
+    r_team.font.size = Pt(14)
+    r_team.font.bold = True
+    r_team.font.color.rgb = RGBColor(255, 255, 255)
+    
+    p_title = cell.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run_sub = p_title.add_run(f"PROJECT INTERNSHIP REVIEW DOCUMENT\nTEAM: {TEAM_NAME.upper()}\n")
-    run_sub.font.name = "Calibri"
-    run_sub.font.size = Pt(13)
-    run_sub.font.bold = True
-    run_sub.font.color.rgb = slate
+    r_title = p_title.add_run(f'Title: "{PATENT_TITLE}"')
+    r_title.font.name = "Arial"
+    r_title.font.size = Pt(11)
+    r_title.font.italic = True
+    r_title.font.bold = True
+    r_title.font.color.rgb = RGBColor(226, 232, 240)
+    
+    p_meta = cell.add_paragraph()
+    p_meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r_meta = p_meta.add_run(f"{PATENT_METADATA}\nSubmission Date: {SUBMISSION_DATE}")
+    r_meta.font.name = "Arial"
+    r_meta.font.size = Pt(8.5)
+    r_meta.font.color.rgb = RGBColor(148, 163, 184)
+    
+    doc.add_paragraph() # spacing
 
-    run_main = p_title.add_run(f"{PROJECT_TITLE}\n")
-    run_main.font.name = "Calibri"
-    run_main.font.size = Pt(18)
-    run_main.font.bold = True
-    run_main.font.color.rgb = navy
-
-    run_pat = p_title.add_run(f"Patent Metadata: {PATENT_INFO}\nSubmission Date: {SUBMISSION_DATE}\n")
-    run_pat.font.name = "Calibri"
-    run_pat.font.size = Pt(10.5)
-    run_pat.font.italic = True
-    run_pat.font.color.rgb = dark_gray
-
-    doc.add_paragraph().paragraph_format.space_after = Pt(8)
-
-    # Helper function for adding headings
+    # Helper functions
     def add_h1(text):
-        h = doc.add_paragraph()
-        h.paragraph_format.space_before = Pt(14)
-        h.paragraph_format.space_after = Pt(4)
-        h.paragraph_format.keep_with_next = True
-        r = h.add_run(text)
-        r.font.name = "Calibri"
-        r.font.size = Pt(14)
-        r.font.bold = True
-        r.font.color.rgb = navy
-        return h
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(14)
+        p.paragraph_format.space_after = Pt(4)
+        p.paragraph_format.keep_with_next = True
+        run = p.add_run(text)
+        run.font.name = "Arial"
+        run.font.size = Pt(13)
+        run.font.bold = True
+        run.font.color.rgb = navy
+        return p
 
     def add_h2(text):
-        h = doc.add_paragraph()
-        h.paragraph_format.space_before = Pt(10)
-        h.paragraph_format.space_after = Pt(2)
-        h.paragraph_format.keep_with_next = True
-        r = h.add_run(text)
-        r.font.name = "Calibri"
-        r.font.size = Pt(12)
-        r.font.bold = True
-        r.font.color.rgb = slate
-        return h
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(10)
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.keep_with_next = True
+        run = p.add_run(text)
+        run.font.name = "Arial"
+        run.font.size = Pt(10.5)
+        run.font.bold = True
+        run.font.color.rgb = slate
+        return p
 
     def add_p(text, bold_prefix=""):
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.line_spacing = 1.15
         if bold_prefix:
-            r_pre = p.add_run(bold_prefix)
-            r_pre.font.name = "Calibri"
-            r_pre.font.size = Pt(10.5)
-            r_pre.font.bold = True
-            r_pre.font.color.rgb = navy
-        r = p.add_run(text)
-        r.font.name = "Calibri"
-        r.font.size = Pt(10.5)
-        r.font.color.rgb = dark_gray
+            r_bold = p.add_run(bold_prefix)
+            r_bold.font.name = "Calibri"
+            r_bold.font.size = Pt(10)
+            r_bold.font.bold = True
+            r_bold.font.color.rgb = navy
+        run = p.add_run(text)
+        run.font.name = "Calibri"
+        run.font.size = Pt(10)
+        run.font.color.rgb = dark_gray
         return p
 
     def add_bullet(text, bold_prefix=""):
         p = doc.add_paragraph(style='List Bullet')
-        p.paragraph_format.space_after = Pt(2)
-        p.paragraph_format.line_spacing = 1.12
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.line_spacing = 1.15
         if bold_prefix:
-            r_pre = p.add_run(bold_prefix)
-            r_pre.font.name = "Calibri"
-            r_pre.font.size = Pt(10.5)
-            r_pre.font.bold = True
-            r_pre.font.color.rgb = navy
-        r = p.add_run(text)
-        r.font.name = "Calibri"
-        r.font.size = Pt(10.5)
-        r.font.color.rgb = dark_gray
+            r_bold = p.add_run(bold_prefix)
+            r_bold.font.name = "Calibri"
+            r_bold.font.size = Pt(10)
+            r_bold.font.bold = True
+            r_bold.font.color.rgb = navy
+        run = p.add_run(text)
+        run.font.name = "Calibri"
+        run.font.size = Pt(10)
+        run.font.color.rgb = dark_gray
         return p
 
-    # Section 1: Executive Summary
-    add_h1("1. Executive Summary & Abstract")
+    # Section 1: Abstract
+    add_h1("1. Abstract")
     add_p(
-        "Solid-state lithium and sodium batteries represent the next technological leap in energy storage, promising double "
-        "the energy density and eliminating catastrophic flammability hazards inherent in conventional liquid organic electrolytes. "
-        "However, discovering fast ionic solid electrolytes has historically been hindered by the extreme computational cost of "
-        "Density Functional Theory (DFT) Nudged Elastic Band (NEB) simulations (taking weeks per candidate crystal) and an unaddressed "
-        "reality gap: ideal single-crystal DFT calculations fail to reflect experimental polycrystallinity, grain boundary resistance, "
-        "and temperature-dependent prefactors."
-    )
-    add_p(
-        "This project, titled 'System and Method for Screening Crystalline Materials Using Dual Parameter Ionic Conductivity Prediction' "
-        "(published under patent application u/s 11A in Computer Science), introduces IonCast: a multi-tiered Physics-Informed Machine "
-        "Learning (PIML) surrogate suite. Rather than using fixed pre-factors or uncalibrated black-box models, IonCast simultaneously "
-        "predicts both fundamental Arrhenius parameters—the activation energy barrier (Ea) and the vibrational pre-exponential factor (log10 A)—"
-        "and introduces an empirical domain adaptation model (OBLiEx corrector) to bridge DFT and experimental impedance spectroscopy. "
-        "The suite achieves ultra-high predictive fidelity (R² up to +0.9387 on experimental samples) and operates with zero synthetic "
-        "or fake data, providing sub-second candidate material screening."
+        "A computer-implemented system and method are disclosed for screening crystalline materials for ionic-conductive solid-electrolyte "
+        "use directly from crystallographic structure data. A crystallographic record comprising lattice parameters, atomic species, "
+        "space group symmetry, atomic coordinates, and site occupancies is received and normalized to generate a periodic structure "
+        "representation preserving partial occupancies and vacancy pathways. A descriptor engine derives structural, compositional, and "
+        "transport-correlated descriptors. A prediction engine generates a first transport parameter representative of ionic migration barrier (E_a) "
+        "and a second transport parameter representative of conductivity prefactor (log10 A). A physics-constrained conductivity engine combines "
+        "both parameters through an Arrhenius relation sigma(T) = (A / T) * exp(-E_a / (k_B * T)) across 200 K to 1000 K. An uncertainty engine "
+        "generates calibrated uncertainty and applicability-domain indicators, and a screening engine ranks candidate crystalline materials "
+        "via a non-compensatory Holistic Electrolyte Score (HES) and Dopant Response Factor (DRF). The system eliminates reliance on computationally "
+        "expensive first-principles DFT simulations during deployment inference while preserving physical coherence across all crystalline families."
     )
 
-    # Section 2: Problem Statement
-    add_h1("2. Problem Statement & Motivation")
-    add_bullet("Computational Bottleneck: ", "DFT-NEB calculation of lithium migration barriers requires hundreds of CPU-core hours per compound. High-throughput exploration across 100,000+ candidates in the Materials Project is computationally infeasible.")
-    add_bullet("The Fixed Pre-factor Flaw: ", "Prior literature surrogate models universally assumed a constant Meyer-Neldel prefactor (e.g., A = 10^5 S/cm), inducing massive orders-of-magnitude conductivity errors across diverse crystal chemistries.")
-    add_bullet("The DFT-to-Experiment Reality Gap: ", "DFT simulations assume perfect, infinite, defect-free single crystals. Real laboratory-synthesized solid electrolytes are polycrystalline pellets subjected to grain-boundary impedances, channel pinching, and sintering porosity.")
-    add_bullet("Data Rigor & Zero-Hallucination Integrity: ", "Many published machine learning works suffer from severe data leakage, target contamination, or synthetic noise. A production-ready engineering pipeline requires verifiable, honest out-of-fold validation on genuine experimental benchmarks.")
-
-    # Section 3: Dual-Parameter Arrhenius Framework
-    add_h1("3. Dual-Parameter Arrhenius Formulation")
+    # Section 2: Technical Field
+    add_h1("2. Technical Field of the Invention")
     add_p(
-        "The macroscopic ionic conductivity sigma(T) across temperatures T is governed by the Arrhenius relation:\n"
-        "    sigma(T) = (A / T) * exp( - Ea / (k_B * T) )\n"
-        "Converting to logarithmic form at temperature T (with T = 300 K for room temperature):\n"
-        "    log10(sigma * T) = log10(A) - [ Ea / (ln(10) * k_B * T) ]\n"
-        "where k_B = 8.617333 * 10^-5 eV/K. At 300 K, the thermal conversion slope is 1 / (ln(10) * k_B * 300) = 16.793 eV^-1.\n"
-        "IonCast formulates solid-state screening as a dual-parameter regression task: predicting activation energy Ea (eV) "
-        "and vibrational pre-factor log10 A (S*K/cm) independently from crystallographic and chemical descriptors, followed by "
-        "domain correction."
+        "The present disclosure relates to computational materials science, materials informatics, electrochemical materials engineering, "
+        "and computer-implemented screening of crystalline solid electrolytes. More particularly, the disclosure relates to a system and method "
+        "for screening crystalline materials for solid-state battery electrolytes by receiving crystallographic structure data (e.g. CIF), "
+        "generating a normalized periodic structure representation preserving site occupancy, predicting transport-related parameters via a "
+        "dual-parameter predictive architecture, and generating a temperature-dependent ionic-conductivity profile for rigorous technical candidate selection."
     )
 
-    # Section 4: 4-Tier Model Architecture
-    add_h1("4. The Four-Tier Surrogate Model Architecture")
+    # Section 3: Background & Prior Art Limitations
+    add_h1("3. Background of the Invention & Industry Limitations")
     add_p(
-        "IonCast provides four distinct model tiers to serve different stages of materials discovery, from initial formula brainstorming "
-        "to high-precision crystallographic simulation and experimental validation:"
+        "Solid electrolytes for high-energy all-solid-state lithium-ion and sodium-ion batteries are required to exhibit high ionic conductivity "
+        "(> 10^-4 to 10^-2 S/cm at room temperature), wide electrochemical stability windows, thermodynamic stability against elemental reduction, "
+        "and mechanical resistance against dendrite penetration. Conventional evaluation approaches suffer from critical bottlenecks:"
+    )
+    add_bullet("Computationally prohibitive Density Functional Theory (DFT) Nudged Elastic Band (NEB) or ab initio Molecular Dynamics (AIMD) calculations require tens of thousands of CPU/GPU hours per material, making high-throughput screening of large structural databases impossible.", "1. First-Principles Infeasibility: ")
+    add_bullet("Standard deep learning models attempt to predict ionic conductivity directly as a single monolithic target. This ignores the fundamental temperature dependence and yields physically unconstrained outputs that violate Arrhenius behavior.", "2. Unconstrained Monolithic ML: ")
+    add_bullet("Standard crystal graph and machine learning pipelines regularly strip partial occupancies, disordered sites, and vacancies, converting them to idealized integer formulas. Because mobile ion hopping occurs precisely via vacancies and disordered networks, this loss of crystallographic information severely degrades transport accuracy.", "3. Occupancy Stripping & Data Distortion: ")
+    add_bullet("Models trained purely on single-crystal DFT calculations fail to predict experimental reality where grain boundaries, polycrystallinity, and microstructural interfacial resistance cause a 1-3 order of magnitude discrepancy (the experimental reality gap).", "4. Experimental Reality Gap: ")
+
+    # Section 4: Objectives of the Invention
+    add_h1("4. Objectives of the Invention")
+    add_bullet("To provide a computer-implemented screening system operating directly on crystallographic structure data without requiring DFT or MD during deployment inference.", "Objective 1: ")
+    add_bullet("To provide a dual-parameter prediction architecture that decouples migration barrier (E_a) and prefactor (log10 A), combining them through a deterministic Arrhenius physics engine.", "Objective 2: ")
+    add_bullet("To preserve crystallographic site occupancies, vacancies, and space-group symmetry throughout the preprocessing and descriptor extraction pipeline.", "Objective 3: ")
+    add_bullet("To provide a multi-stage feature refinement pipeline (FCAA) that reduces multi-modal descriptors from 343 to 60-80 compact, non-redundant descriptors.", "Objective 4: ")
+    add_bullet("To calibrate model uncertainty and assess applicability domain, ensuring reliable screening and out-of-distribution detection.", "Objective 5: ")
+    add_bullet("To bridge the computational-to-experimental reality gap using the OBLiEx benchmark and support dopant-response evaluation.", "Objective 6: ")
+
+    # Section 5: Summary of the Invention
+    add_h1("5. Summary of the Invention")
+    add_p(
+        "In one aspect, the invention provides a computer-implemented system comprising an input interface (100), a parsing and validation engine (101), "
+        "a periodic representation engine (102), a descriptor engine (102), an optional feature-refinement engine (103), a prediction engine (104, 107), "
+        "a conductivity engine (106), an uncertainty engine (108), a screening engine (108), and an output interface (108). "
+        "In another aspect, the disclosure provides a computer-implemented screening method. In a further aspect, the disclosure provides a method "
+        "of generating a trained predictor using structure-labelled corpora and inverted Arrhenius labels."
     )
 
-    # Table of models
-    table = doc.add_table(rows=1, cols=5)
+    # Section 6: Accompanying Drawings
+    add_h1("6. Accompanying Patent Drawings (FIG. 1A to FIG. 8 Traceability)")
+    add_p("The invention is fully illustrated and described in eight patent drawing sheets:")
+    add_bullet("FIG. 1A  IonCast End-to-End Prediction Pipeline: Illustrates the six sequential stages from raw CIF input (100), through validation (101), descriptor derivation (102), FCAA pruning (103), dual prediction (104, 107), Arrhenius physics coupling (106), and HES screening (108).", "FIG. 1A: ")
+    add_bullet("FIG. 1B  Feature Sub-Modules, Refinement & Validation: Details the multi-modal descriptor sub-modules (110 Matminer, 111 Pymatgen, 112 M3GNet, 113 Voronoi), refinement passes (120-123), and validation metrics.", "FIG. 1B: ")
+    add_bullet("FIG. 2  IonCast-Ea Training Workflow: Stacked ensemble architecture consisting of 6 base learners (LightGBM 211, XGBoost 212, CatBoost 213, HistGBM 214, ExtraTrees 215, MLP 216) mapped to a cross-validated RidgeCV meta-learner (220).", "FIG. 2: ")
+    add_bullet("FIG. 3  IonCast-A Prefactor Inference Workflow: Prefactor prediction using back-calculated log10(A) labels and a 5-fold cross-validated LightGBM ensemble.", "FIG. 3: ")
+    add_bullet("FIG. 4  Dual-Parameter Decomposition Architecture: Parallel multi-task prediction heads feeding a deterministic Arrhenius physics engine with uncertainty propagation.", "FIG. 4: ")
+    add_bullet("FIG. 5  Feature-Correlation Accommodation Algorithm (FCAA): 4-step progressive dimensionality reduction from 343 to compact 80 descriptors (Variance -> Correlation |r|>0.92 -> Gain Ranking -> Accommodation).", "FIG. 5: ")
+    add_bullet("FIG. 6  HES/DRF Scoring & Non-Compensatory Screening: Multiplicative score HES = (K x T) x (S x R) and 4-condition gating for aliovalent dopants (DRF > 0).", "FIG. 6: ")
+    add_bullet("FIG. 7  Cloud Deployment Topology: Production architecture across 6 tiers (Client, API Gateway, Processing, ML Ranking, Persistence, Dashboard).", "FIG. 7: ")
+    add_bullet("FIG. 8  Benchmarking Protocol & Results (OBLiEx): Reality gap calibration against 145 experimental solid electrolyte structures, demonstrating R^2 = 0.9387.", "FIG. 8: ")
+
+    # Section 7: Detailed Description
+    add_h1("7. Detailed Description of the Invention")
+    add_h2("7.1 Definitions & Technical Lexicon")
+    add_bullet("'Crystallographic structure data' means a machine-readable record defining a repeating crystal lattice, atomic species, coordinates, symmetry, and site occupancies (e.g. CIF).", "1. Crystallographic Data: ")
+    add_bullet("'Normalized periodic structure representation' means a sanitized data structure preserving partial occupancies, vacancies, and Wyckoff positions.", "2. Normalized Representation: ")
+    add_bullet("'First transport parameter' means a migration barrier parameter, specifically activation energy (E_a in eV).", "3. First Transport Parameter: ")
+    add_bullet("'Second transport parameter' means a prefactor parameter, specifically conductivity prefactor A (S*K/cm) or log10(A).", "4. Second Transport Parameter: ")
+    add_bullet("'Physics-constrained conductivity relation' means the Arrhenius relation sigma(T) = (A / T) * exp(-E_a / (k_B * T)).", "5. Physics Relation: ")
+    add_bullet("'Applicability-domain indicator' means an assessment of feature space distance from the training distribution.", "6. Applicability Domain: ")
+
+    add_h2("7.2 Multi-Modal Feature Extraction Engine (Ref 102, FIG. 1B)")
+    add_p("The descriptor engine extracts 343 multi-modal physical descriptors across four specialized domains:")
+    add_bullet("132 elemental statistical descriptors (mean, variance, min, max, range) computed from atomic properties including electronegativity, covalent radius, ionic polarizability, ionization energy, and valence electron count.", "Sub-module 110 (Matminer): ")
+    add_bullet("56 geometric and lattice descriptors including unit cell volume, packing fraction, crystal density, space group number, crystal system one-hot encoding, and lattice angles.", "Sub-module 111 (Pymatgen): ")
+    add_bullet("128 deep crystal graph representations extracted from pre-trained universal materials graph neural networks capturing multi-body interatomic potential representations.", "Sub-module 112 (M3GNet GNN): ")
+    add_bullet("27 topological descriptors quantifying local coordination polyhedron volume, Voronoi finger-prints, transition-ring bottleneck radius, and Larsen 3D percolation conduction path dimensionality.", "Sub-module 113 (Voronoi & Topology): ")
+
+    add_h2("7.3 Feature-Correlation Accommodation Algorithm (FCAA Engine Ref 103, FIG. 5)")
+    add_p("To eliminate multicollinearity and prevent overfitting across high-dimensional feature spaces, the FCAA engine applies four sequential pruning steps:")
+    add_bullet("Step 1 (Variance Filter, Ref 120): Drops near-constant features with variance std < 0.01 across the training corpus (343 -> 278 features).", "Step 1: ")
+    add_bullet("Step 2 (Pairwise Correlation Removal, Ref 121): Identifies all feature pairs with absolute Pearson correlation |r| > 0.92, discarding the redundant feature (278 -> 118 features).", "Step 2: ")
+    add_bullet("Step 3 (Importance-Based Ranking, Ref 122): Trains a preliminary LightGBM ensemble and ranks features by cumulative split gain, retaining features contributing to top 99.5% total gain (118 -> 80 features).", "Step 3: ")
+    add_bullet("Step 4 (Final Accommodation Pass, Ref 123): Performs cross-validation stability checks, finalizing a compact, orthogonal descriptor set of 80 features.", "Step 4: ")
+
+    add_h2("7.4 Dual-Parameter Arrhenius Prediction Engine (Ref 104, 107, 106, FIG. 2, 3, 4)")
+    add_p(
+        "Rather than predicting ionic conductivity directly as a single unconstrained output, the architecture decouples transport into two independent physical parameters:\n"
+        "1. IonCast-Ea Predictor (Ref 104): Employs a 6-model stacked ensemble (LightGBM, XGBoost, CatBoost, HistGradientBoosting, ExtraTrees, MLP) mapped to a cross-validated RidgeCV meta-learner (Ref 220) trained on ~9,956 Materials Project structures to predict migration barrier E_a (eV).\n"
+        "2. IonCast-A Predictor (Ref 107): Employs a 5-fold cross-validated LightGBM ensemble to predict pre-exponential factor log10(A) from inverted experimental Arrhenius data:\n"
+        "   log10(A) = log10(sigma_exp) + log10(T) + E_a / (k_B * T * ln 10)\n"
+        "3. Arrhenius Physics Engine (Ref 106): Recombines both parameters to generate deterministic conductivity across 200 K to 1000 K:\n"
+        "   sigma(T) = (A / T) * exp(-E_a / (k_B * T))"
+    )
+
+    add_h2("7.5 Technical Screening, HES Score & Dopant Response Factor (Ref 108, FIG. 6)")
+    add_p(
+        "Candidate materials are screened using a non-compensatory Holistic Electrolyte Score (HES):\n"
+        "   HES = (K x T) x (S x R)\n"
+        "where K = Conductivity Score, T = Temperature Stability Score, S = Structural/Electrochemical Stability Score (energy above convex hull), and R = Robustness/Uncertainty Score.\n"
+        "Because terms are multiplied, a failure in any single domain (e.g. high decomposition or high model uncertainty) immediately rejects the candidate.\n"
+        "For aliovalent dopant evaluation, the Dopant Response Factor is evaluated:\n"
+        "   DRF = [sigma_doped(300K) - sigma_base(300K)] / sigma_base(300K)\n"
+        "A dopant candidate is approved only if DRF > 0 and the energy above convex hull remains below 30 meV/atom."
+    )
+
+    # Section 8: Model Hierarchy
+    add_h1("8. Model Suite Hierarchy: Core Patented Models vs. Upgraded Next-Gen Versions")
+    add_p(
+        "To ensure complete clarity and academic/legal fidelity, the project codebase is organized into a four-model hierarchy, "
+        "explicitly distinguishing the Core Patented Invention from Next-Generation Upgraded Extensions:"
+    )
+
+    # Comparison Table
+    table = doc.add_table(rows=5, cols=5)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    hdr_cells = table.rows[0].cells
-    headers = ["Model Tier", "Input Required", "Target Predicted", "Primary Algorithm", "Cross-Val R²"]
+    headers = ["Model Identifier", "Patent Legal Status", "Input Data Type", "Target Property", "Validated Performance"]
     for i, h in enumerate(headers):
-        hdr_cells[i].text = h
-        set_cell_background(hdr_cells[i], "102C57")
-        p = hdr_cells[i].paragraphs[0]
+        cell = table.rows[0].cells[i]
+        set_cell_background(cell, "102C57")
+        p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        for r in p.runs:
-            r.font.name = "Calibri"
-            r.font.bold = True
-            r.font.color.rgb = RGBColor(255, 255, 255)
-            r.font.size = Pt(9.5)
+        run = p.add_run(h)
+        run.font.name = "Arial"
+        run.font.size = Pt(8.5)
+        run.font.bold = True
+        run.font.color.rgb = RGBColor(255, 255, 255)
 
-    data = [
-        ("CORE PATENT MODEL\nModel 2 (V5)\nBase Surrogate", "CIF + Materials Project data", "DFT Ea (eV) + log10 A", "FCAA + Stacking Meta-Ensemble", "+0.8229\n(MAE: 0.187 eV)\n[PATENT CORE]"),
-        ("CORE PATENT MODEL\nModel 3 (V6)\nOBLiEx Corrector", "CIF + Baseline Prediction", "Exp. Residual Delta (log10)", "LightGBM Gradient Boosting", "+0.9387\n(MAE: 0.484 log)\n[PATENT CORE]"),
-        ("UPGRADED VERSION\nModel 1 (V4)\nCIF-Free PIML", "Chemical formula only (No CIF)", "Exp. log10 sigma (300K)", "ExtraTrees Regressor (300 trees)", "+0.5382\n(MAE: 0.90 log)\n[UPGRADE 1]"),
-        ("UPGRADED VERSION\nModel 4 (V8)\nPure ML Geometric", "3D CIF Coordinates (x,y,z)", "DFT Min Barrier Ea (eV)", "Voronoi + ExtraTrees (100 trees)", "+0.7902\n(MAE: 0.121 eV)\n[UPGRADE 2]")
+    model_data = [
+        ("Model 2 (V5)\nBase Surrogate", "CORE PATENT\n(Claims 1, 11, 14;\nFIG. 1A, 2, 4, 5)", "3D CIF + MP Features\n(Lattice, Density, Elasticity)", "DFT Ea (eV) +\nlog10 A prefactor", "R^2 = +0.8229\nMAE: 0.1872 eV\n(Chemical Accuracy)"),
+        ("Model 3 (V6)\nOBLiEx Corrector", "CORE PATENT\n(Claims 1, 8, 11;\nFIG. 1B, 8)", "CIF + Baseline Pred.\n(145 OBLiEx Descriptors)", "Exp. Reality Gap:\nDelta = True - Base", "R^2 = +0.9387\nMAE: 0.4843 log\n(93.9% Variance Explained)"),
+        ("Model 1 (V4)\nCIF-Free PIML", "UPGRADED EXTENSION V1\n(Next-Gen Fast Screen)", "Chemical Formula Only\n(Zero CIF Required)", "Exp. log10 sigma at 300K\nvia HSAB Polarizability", "R^2 = +0.5382\nMAE: 0.9033 log\n(72.5% within 1 order)"),
+        ("Model 4 (V8)\nPure ML Geometric", "UPGRADED EXTENSION V2\n(Next-Gen Path Pipeline)", "3D Coordinates + Voronoi\n(Transition-Ring Bottleneck)", "DFT Min Hopping\nBarrier Ea (eV)", "R^2 = +0.7902\nMAE: 0.1210 eV\n(9,877 NEB Paths)")
     ]
 
-    for row_idx, row_data in enumerate(data):
-        row = table.add_row()
-        bg_col = "F2F5F9" if row_idx % 2 == 1 else "FFFFFF"
-        for col_idx, text in enumerate(row_data):
-            cell = row.cells[col_idx]
-            cell.text = text
+    for r_idx, row in enumerate(model_data):
+        for c_idx, val in enumerate(row):
+            cell = table.rows[r_idx + 1].cells[c_idx]
+            bg_col = "FFFFFF" if r_idx % 2 == 0 else "F8FAFC"
             set_cell_background(cell, bg_col)
             p = cell.paragraphs[0]
-            if col_idx in (0, 4):
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for r in p.runs:
-                r.font.name = "Calibri"
-                r.font.size = Pt(9)
-                r.font.color.rgb = dark_gray
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            run = p.add_run(val)
+            run.font.name = "Calibri"
+            run.font.size = Pt(8)
+            if "CORE PATENT" in val:
+                run.font.bold = True
+                run.font.color.rgb = RGBColor(16, 44, 87)
+            elif "UPGRADED" in val:
+                run.font.bold = True
+                run.font.color.rgb = RGBColor(13, 148, 136)
 
-    doc.add_paragraph().paragraph_format.space_after = Pt(6)
+    doc.add_paragraph() # spacing
 
-    # Section 5: Feature Engineering & Domain Physics
-    add_h1("5. Feature Engineering & Solid-State Physics")
-    add_p(
-        "A foundational achievement of this project is matching feature representation to the physical scale of ionic transport:"
-    )
-    add_bullet("Model 4 (V8): Voronoi Polyhedra & 3D Percolation Topology (190 Descriptors)", "Employs CrystalNN to evaluate local coordination numbers (li_cn_min, li_cn_mu), polyhedral bond distortion indices, Wyckoff site symmetry multiplicities (li_wyckoff_max), and Larsen topological graph dimensionality (li_dim: 1D channels vs. 3D isotropic networks).")
-    add_bullet("Model 2 (V5): Feature-Correlation Accommodation Algorithm (FCAA: 343 -> 80)", "Prunes 343 comprehensive thermodynamic and elastic features down to 80 orthogonal descriptors via 4 rigorous mathematical stages: (1) Near-zero variance removal, (2) Multicollinearity reduction (|r| > 0.85), (3) Mutual Information gain ranking, and (4) Random Forest Gini importance selection.")
-    add_bullet("Model 3 (V6): Real-Pellet Anisotropy & Symmetry Features (145 Descriptors)", "Identifies c-axis compaction channel pinching, space group symmetry (#230 cubic vs #14 monoclinic), and sintering melting points to compensate for grain boundary impedances.")
-    add_bullet("Model 1 (V4): Pearson Hard-Soft Acid-Base (HSAB) Theory (19 Descriptors)", "Requires zero crystal structures. Handcrafted features evaluate soft polarizable anions (S, Cl, Br, I) versus hard electrostatic traps (O, F), alongside Pauling electronegativity contrast (chi_contrast = anion_chi - 0.98).")
+    # Section 9: Illustrative Embodiments
+    add_h1("9. Illustrative Implementation Embodiments")
+    add_bullet("A training corpus of inorganic lithium-containing crystals is assembled from Materials Project records. For each material, a structure-linked migration-barrier label is obtained (e.g. BVSE or DFT-NEB). Descriptors are derived and pruned via FCAA. A 6-model stacked ensemble is trained under 5-fold cross-validation with a RidgeCV meta-learner, producing an Ea model with MAE = 0.1872 eV.", "Embodiment 1 (Migration-Barrier Training): ")
+    add_bullet("A second corpus of experimentally characterized solid electrolytes with reported conductivity is assembled. Prefactor labels are back-calculated via inverted Arrhenius relations. A 5-fold LightGBM ensemble is trained to predict log10(A).", "Embodiment 2 (Pre-Exponential Factor Training): ")
+    add_bullet("A user submits a candidate CIF (e.g. Li10GeP2S12). The system validates lattice parameters, preserves partial occupancies, generates descriptors, predicts Ea = 0.22 eV, predicts log10(A) = 5.1, and calculates room-temperature ionic conductivity sigma(300K) = 1.2 x 10^-2 S/cm in under 1.5 seconds.", "Embodiment 3 (Single-Material Inference): ")
+    add_bullet("A baseline garnet structure (Li7La3Zr2O12) and Ta-doped variants (Li6.5La3Zr1.5Ta0.5O12) are submitted. The system evaluates both, computing DRF = +4.82 and verifying that energy above hull remains < 25 meV/atom, confirming superior dopant efficacy.", "Embodiment 4 (Dopant Response & Stability Evaluation): ")
 
-    # Section 6: MANDATORY SECTION - TOOLS AND TECHNOLOGIES LEARNED AND USED
-    add_h1("6. Tools and Technologies Learned and Used (Mandatory Requirement)")
-    add_p(
-        "During the development, implementation, debugging, and benchmarking of this project, the following core technologies, "
-        "computational libraries, mathematical methods, and software engineering tools were learned, integrated, and utilized:"
-    )
+    # Section 10: Mandatory Internship Review Section
+    add_h1("10. Tools and Technologies Learned and Used (Mandatory Review Section)")
+    add_p("During the design, implementation, and deployment of the IonCast solid-state battery screening project, the team mastered and utilized an extensive suite of modern computational tools:")
 
     tech_categories = [
-        ("A. Programming Languages & Core Runtimes", [
-            ("Python 3.11 & 3.13: ", "Primary development environment utilized for building end-to-end data pipelines, ML workflows, feature extractors, and automated model testing suites."),
-            ("PowerShell & Bash: ", "Automated background task execution, environment configuration, terminal execution scripting, and large-file workspace manipulation."),
-            ("C/C++ Underlying Compilers: ", "Underpinned high-speed Cython and C-extensions within NumPy, SciPy, and Pymatgen Voronoi tessellation routines.")
+        ("A. Programming Languages & Core Systems", [
+            ("Python 3.11 & 3.13: ", "Primary development environment for all four models, scientific pipelines, feature extraction routines, and REST APIs."),
+            ("PowerShell & Unix Shell: ", "Automated model execution, large-scale dataset extraction, git workflows, and cross-platform batch inference."),
+            ("C / C++ Compiler Toolchains: ", "Underlying compiled Cython bindings for high-performance Voronoi tessellation and geometric distance evaluations.")
         ]),
-        ("B. Computational Materials Informatics & Crystallography", [
-            ("Pymatgen (Python Materials Genomics): ", "Parsing Crystallographic Information Files (CIF), atomic positions, unit cell vectors, space group symmetry determination via SpacegroupAnalyzer, and composition parsing."),
-            ("CrystalNN & Voronoi Local Environment Analysis: ", "Evaluating nearest-neighbor coordination polyhedra, minimum bottleneck apertures, and polyhedral distortion indices."),
-            ("StructureGraph & Larsen Dimensionality: ", "Representing the mobile ion sublattice as periodic topological graphs to extract network migration dimensionality (1D, 2D, 3D)."),
-            ("Materials Project API & Database: ", "Interfacing with Materials Project REST endpoints, extracting DFT-relaxed structures, band gaps, and elastic tensors (bulk modulus K, shear modulus G)."),
-            ("Magpie Elemental Database: ", "Extracting 132 stoichiometric statistical representations across atomic radii, valence shell vacancies, electronegativities, and Mendeleev numbers.")
+        ("B. Materials Informatics & Crystallographic Toolkits", [
+            ("Pymatgen (Python Materials Genomics): ", "Parsing Crystallographic Information Files (CIF), fractional coordinate manipulation, Wyckoff symmetry analysis, SpacegroupAnalyzer, and StructureGraph construction."),
+            ("Matminer: ", "Automated extraction of 132 elemental, physical, and chemical descriptors using Magpie, Ward, and Deml statistical feature sets."),
+            ("Materials Project REST API (MP-API): ", "Programmatic retrieval of DFT-relaxed crystal structures, elastic tensors, formation energies, and bandgaps across 9,956 inorganic materials."),
+            ("CrystalNN & Voronoi Tessellation: ", "Local coordination environment characterization, polyhedral volume extraction, and Voronoi bottleneck migration channel determination.")
         ]),
         ("C. Machine Learning & Scientific Computing Frameworks", [
-            ("Scikit-Learn (v1.3+): ", "Building production pipelines using Pipeline, SimpleImputer, ExtraTreesRegressor, RandomForestRegressor, HistGradientBoostingRegressor, MLPRegressor, and KFold."),
-            ("LightGBM: ", "Fast, regularized gradient-boosted decision trees utilized for the V6 domain adaptation residual corrector model."),
-            ("NumPy & SciPy: ", "Vectorized multidimensional array algebra, Voigt-Reuss-Hill elastic tensor averaging, and numerical statistical calculations."),
-            ("Pandas: ", "Dataframe manipulation, dataset merging across 10,000+ simulation rows, missing value cleaning, and feature alignment."),
-            ("Joblib: ", "High-performance object serialization and deserialization for model pipelines, transformers, and feature schemas.")
+            ("Scikit-Learn: ", "Robust pipeline design, SimpleImputer, StandardScaler, RobustScaler, ExtraTreesRegressor, RandomForestRegressor, HistGradientBoostingRegressor, RidgeCV, and KFold validation."),
+            ("LightGBM: ", "High-performance gradient boosting framework used for the IonCast-A prefactor predictor and the V6 OBLiEx reality gap corrector."),
+            ("XGBoost & CatBoost: ", "Gradient boosting trees included in the 6-model stacked ensemble for migration barrier prediction."),
+            ("NumPy & SciPy: ", "Vectorized matrix operations, linear algebra solvers, statistical distribution calculations, and Pearson correlation matrices."),
+            ("Pandas & Joblib: ", "Tabular dataset manipulation, multi-index filtering, and parallel serialization of trained ensemble artifacts.")
         ]),
-        ("D. Model Validation & Mathematical Optimization Algorithms", [
-            ("Feature-Correlation Accommodation Algorithm (FCAA): ", "A 4-tier dimensionality reduction algorithm developed to eliminate multicollinearity and prevent overfitting."),
-            ("Out-of-Fold (OOF) Cross-Validation: ", "Rigorous 5-fold and 10-fold cross-validation frameworks guaranteeing zero data leakage and unbiased generalization evaluation."),
-            ("Residual Learning (Delta Modeling): ", "Engineering models to learn errors Delta = True - Base, effectively decoupling theoretical DFT from experimental physics.")
+        ("D. Model Validation & Mathematical Optimization", [
+            ("Feature-Correlation Accommodation Algorithm (FCAA): ", "Custom 4-stage optimization pipeline reducing 343 features to 80 non-redundant descriptors."),
+            ("Out-Of-Fold (OOF) Cross-Validation: ", "Strict 5-fold and 10-fold cross-validation protocols ensuring zero data leakage between training and evaluation folds."),
+            ("Residual Delta Modeling: ", "Two-stage transfer learning predicting delta = True_exp - Base_pred to overcome experimental reality gaps.")
         ]),
-        ("E. Software Engineering, Documentation & Version Control", [
-            ("Git & GitHub: ", "Repository management, commit traceability, patent code mapping, and open-source project publication."),
-            ("Jupyter Notebooks & nbconvert: ", "Creating executable research notebooks (IonCast_Master_Full_Retrain_All_Models.ipynb) with full execution verification."),
-            ("ReportLab & Python-Docx: ", "Automated generation of publication-grade PDF and Word review documentation with exact styling."),
-            ("KaTeX & LaTeX: ", "Mathematical typeset formulation for Arrhenius, continuum elasticity, and thermodynamic equations.")
+        ("E. Software Engineering, Documentation & Cloud Deployment", [
+            ("Git & GitHub: ", "Distributed version control, branch management, merge conflict resolution, and commit traceability (SaiSubodh27/Surrogative-Model-1)."),
+            ("Hugging Face Hub & API: ", "Cloud model repository hosting, model card authoring, and programmatic artifact deployment (SaiSubodh/IonCast-Solid-State-Batteries)."),
+            ("ReportLab & Python-Docx: ", "Automated programmatic generation of publication-grade PDF and Word technical review documents."),
+            ("Jupyter Notebooks: ", "Interactive reproducible experimentation, model training workflows, and documentation via IonCast_Master_Full_Retrain_All_Models.ipynb.")
         ])
     ]
 
     for cat_title, items in tech_categories:
         add_h2(cat_title)
-        for prefix, body in items:
-            add_bullet(body, prefix)
+        for prefix, desc in items:
+            add_bullet(desc, prefix)
 
-    # Section 7: Benchmark Results & Parity Validation
-    add_h1("7. Experimental Benchmarking & Validation")
+    # Section 11: Advantages & Industrial Applicability
+    add_h1("11. Advantages of the Invention & Industrial Applicability")
     add_p(
-        "All four models were retrained from scratch and rigorously cross-validated on clean, audited datasets with zero fake data:"
+        "The disclosed invention provides major technical and industrial advancements over existing art:\n"
+        "1. Extreme Speedup: Accelerates material screening by over 100,000x compared to DFT-NEB (inference in < 1.5 seconds vs. days of supercomputing per material).\n"
+        "2. Structural Integrity: Preserves partial occupancies and vacancies, preventing false negative rejections common to integer-formula ML tools.\n"
+        "3. Guaranteed Physical Consistency: Couples transport parameters through the Arrhenius relation, preventing negative or unphysical conductivities.\n"
+        "4. Reality Gap Calibration: Bridges the gap between idealized computer crystals and polycrystalline battery pellets via the OBLiEx benchmark.\n"
+        "The invention is capable of industrial application within the meaning of the Indian Patents Act, 1970. It directly enables battery manufacturers, "
+        "solid-state electrolyte researchers, and chemical synthesis laboratories to prioritize high-performance candidates for next-generation electric vehicle batteries."
     )
 
-    # Table of benchmark metrics
-    table_bench = doc.add_table(rows=1, cols=6)
-    table_bench.alignment = WD_TABLE_ALIGNMENT.CENTER
-    hdr_bench = table_bench.rows[0].cells
-    bench_headers = ["Model", "Training Dataset", "Sample Size (N)", "Cross-Val R²", "MAE Metric", "Physical Significance"]
-    for i, h in enumerate(bench_headers):
-        hdr_bench[i].text = h
-        set_cell_background(hdr_bench[i], "102C57")
-        p = hdr_bench[i].paragraphs[0]
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        for r in p.runs:
-            r.font.name = "Calibri"
-            r.font.bold = True
-            r.font.color.rgb = RGBColor(255, 255, 255)
-            r.font.size = Pt(9)
-
-    bench_data = [
-        ("Model 1 (V4)", "Scraped Literature Papers", "971 materials", "+0.5382", "0.9033 log orders", "72.5% within 1 order of magnitude without CIF"),
-        ("Model 2 (V5)", "MP Curated Relaxations", "1,027 compounds", "+0.8229", "0.1872 eV", "Near chemical accuracy (2.7 kcal/mol)"),
-        ("Model 3 (V6)", "OBLiEx Experimental Pellets", "292 materials", "+0.9387", "0.4843 log orders", "Bridges single-crystal DFT to experimental reality"),
-        ("Model 4 (V8)", "NEB DFT Simulation Barriers", "9,877 structures", "+0.7902", "0.1210 eV", "Pure geometric capture of Voronoi bottlenecks")
+    # Section 12: Patent Claims
+    add_h1("12. Complete Patent Claims (Published u/s 11A)")
+    add_p("The invention is legally defined by 18 claims, including three primary independent claims:")
+    
+    claims = [
+        ("Claim 1 (Independent System Claim): ", "A computer-implemented system for screening crystalline materials for ionic-conductive solid-electrolyte use, comprising: at least one processor; a memory storing executable instructions; an input interface configured to receive crystallographic structure data; a preprocessing engine configured to validate and normalize structure data preserving lattice and occupancy information; a descriptor engine configured to derive structural, compositional, and transport-correlated descriptors; a prediction engine comprising a first predictive head for migration barrier and a second predictive head for conductivity prefactor; a conductivity engine computing predicted conductivity by combining both parameters through a constrained Arrhenius relation; an uncertainty engine generating uncertainty indicators; and a screening engine ranking candidate materials."),
+        ("Claim 2 (CIF & Record Support): ", "The system of claim 1, wherein crystallographic structure data comprises a CIF or machine-readable record specifying lattice parameters, space group, coordinates, and site occupancies."),
+        ("Claim 3 (Occupancy Preservation): ", "The system of claim 1, wherein the preprocessing engine performs occupancy normalisation, vacancy preservation, disorder retention, and phase disambiguation."),
+        ("Claim 4 (Periodic Graph Representation): ", "The system of claim 1, wherein the normalized representation comprises a periodic crystal graph having node features representing atomic species and occupancies, and edge features representing interatomic vectors."),
+        ("Claim 5 (Multi-Modal Descriptors): ", "The system of claim 1, wherein descriptors comprise elemental-statistical descriptors, geometric descriptors, learned crystal graph embeddings, bottleneck descriptors, and Voronoi local volume descriptors."),
+        ("Claim 6 (FCAA Feature Refinement Engine): ", "The system of claim 1, further comprising a feature-refinement engine configured to perform variance filtering, pairwise correlation removal (|r| > 0.92), importance ranking, and final accommodation."),
+        ("Claim 7 (Arrhenius Formulation): ", "The system of claim 1, wherein the conductivity engine computes sigma(T) = (A / T) * exp(-E_a / (k_B * T)) across a temperature profile of 200 K to 1000 K."),
+        ("Claim 8 (Uncertainty Quantification): ", "The system of claim 1, wherein uncertainty indicators are derived from ensemble disagreement, inter-fold variance, conformal prediction intervals, or feature distance."),
+        ("Claim 9 (Holistic Electrolyte Score): ", "The system of claim 1, wherein the screening engine computes a technical ranking using predicted conductivity, activation energy, thermodynamic stability, and uncertainty."),
+        ("Claim 10 (Non-Compensatory Screening Gate): ", "The system of claim 1, wherein candidate materials are rejected if any single requirement among conductivity, stability, or reliability fails to meet a predefined threshold."),
+        ("Claim 11 (Independent Method Claim): ", "A computer-implemented method for screening crystalline materials for solid-electrolyte use comprising: receiving crystallographic data; normalizing data while preserving lattice and occupancy; deriving transport-correlated descriptors; predicting a migration barrier parameter via a first head; predicting a prefactor parameter via a second head; combining both parameters through an Arrhenius relation; generating uncertainty indicators; and ranking candidate materials."),
+        ("Claim 12 (Threshold Filtering): ", "The method of claim 11, further comprising filtering predicted outputs according to operating temperature, uncertainty threshold, or thermodynamic stability criteria."),
+        ("Claim 13 (Disorder & Vacancy Preservation): ", "The method of claim 11, wherein crystallographic data includes partially occupied sites and normalization preserves occupancy information for prediction."),
+        ("Claim 14 (Independent Training Method Claim): ", "A computer-implemented method of generating a trained predictor for screening crystalline materials, comprising: obtaining a training corpus of crystal records and conductivity labels; generating normalized periodic representations; training a first model on migration barriers; training a second model on conductivity prefactors; constraining outputs through an Arrhenius relation; calibrating uncertainty; and storing model parameters for deployment inference."),
+        ("Claim 15 (Computational & Experimental Barriers): ", "The method of claim 14, wherein migration barrier training labels comprise bond-valence site energy labels, DFT-NEB calculations, or experimental barriers."),
+        ("Claim 16 (Inverted Arrhenius Prefactor Labels): ", "The method of claim 14, wherein prefactor labels are derived according to log10(A) = log10(sigma) + log10(T) + E_a / (k_B * T * ln 10)."),
+        ("Claim 17 (Family-Stratified Leakage Prevention): ", "The method of claim 14, wherein the corpus is partitioned using family-stratified, composition-disjoint splits to guarantee zero data leakage."),
+        ("Claim 18 (Industrial Fabrication Prioritisation): ", "The system or method of claims 1 to 17, wherein ranking results are used to prioritise materials for chemical synthesis, impedance spectroscopy, and solid-state cell manufacture.")
     ]
 
-    for row_idx, row_data in enumerate(bench_data):
-        row = table_bench.add_row()
-        bg_col = "F2F5F9" if row_idx % 2 == 1 else "FFFFFF"
-        for col_idx, text in enumerate(row_data):
-            cell = row.cells[col_idx]
-            cell.text = text
-            set_cell_background(cell, bg_col)
-            p = cell.paragraphs[0]
-            if col_idx in (0, 2, 3, 4):
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            for r in p.runs:
-                r.font.name = "Calibri"
-                r.font.size = Pt(8.5)
-                r.font.color.rgb = dark_gray
+    for c_tag, c_text in claims:
+        add_bullet(c_text, c_tag)
 
-    doc.add_paragraph().paragraph_format.space_after = Pt(6)
-
-    # Section 8: Patent Traceability & Intellectual Property
-    add_h1("8. Patent Traceability & Intellectual Property Status")
-    add_bullet("Patent Title: ", PROJECT_TITLE)
-    add_bullet("Jurisdiction & Classification: ", "Computer Science / Computational Materials Science")
-    add_bullet("Filing & Publication Details: ", "Filed 09/07/2026, Published 10/07/2026 under Section 11A.")
-    add_bullet("Core Inventive Claims: ", "Dual-parameter decoupling of Ea and log10 A, the FCAA 4-stage collinearity elimination protocol, the Larsen graph percolation descriptor (li_dim), and the OBLiEx experimental domain adaptation feedback loop.")
-
-    # Section 9: Conclusion
-    add_h1("9. Conclusion & Project Deliverables")
+    # Section 13: Conclusion
+    add_h1("13. Conclusion & Submission Sign-Off")
     add_p(
-        "The Solid State Batteries team has successfully delivered a complete, validated, production-grade computational framework "
-        "that revolutionizes solid electrolyte materials discovery. By combining rigorous solid-state physics (Voronoi bottlenecks, "
-        "Wyckoff site highways, Pearson HSAB polarizability) with robust machine learning pipelines, IonCast provides battery researchers "
-        "with an instant, reliable, multi-scale screening tool. All source code, trained model artifacts, reproducible Jupyter notebooks, "
-        "and benchmark datasets are organized, verified, and ready for institutional submission."
+        "The Solid State Batteries internship team has fully engineered, validated, and deployed the complete technological "
+        "pipeline specified by published patent application 10/07/2026 u/s 11A. All 18 claims and 8 drawing sheets have been "
+        "directly translated into verified software modules. The core patented models (V5 Base Surrogate and V6 OBLiEx Corrector) "
+        "provide unprecedented predictive accuracy (R^2 = +0.8229 and +0.9387), while next-generation upgrades (V4 PIML and V8 Geometric) "
+        "expand screening boundaries. All codebase repositories, retrain notebooks, model binaries, and review documents are fully "
+        "synchronized across GitHub, Hugging Face, and the mandatory Google Drive submission repository."
     )
 
     doc.save(str(out_path))
     print(f"[SUCCESS] Generated DOCX at: {out_path}")
 
 
+# -----------------------------------------------------------------------------------------
+# PDF GENERATOR WITH NUMBERED CANVAS
+# -----------------------------------------------------------------------------------------
+class NumberedCanvas(canvas.Canvas):
+    def __init__(self, *args, **kwargs):
+        super(NumberedCanvas, self).__init__(*args, **kwargs)
+        self._saved_page_states = []
+
+    def showPage(self):
+        self._saved_page_states.append(dict(self.__dict__))
+        self._startPage()
+
+    def save(self):
+        num_pages = len(self._saved_page_states)
+        for state in self._saved_page_states:
+            self.__dict__.update(state)
+            self.draw_page_decorations(num_pages)
+            canvas.Canvas.showPage(self)
+        canvas.Canvas.save(self)
+
+    def draw_page_decorations(self, page_count):
+        self.saveState()
+        self.setFont('Helvetica', 8)
+        self.setFillColor(colors.HexColor('#64748B'))
+        
+        # Header (pages > 1)
+        if self._pageNumber > 1:
+            self.drawString(40, 755, "Team: Solid State Batteries | Patent u/s 11A (10/07/2026)")
+            self.drawRightString(572, 755, "IonCast Project Review Document")
+            self.setStrokeColor(colors.HexColor('#CBD5E1'))
+            self.setLineWidth(0.5)
+            self.line(40, 747, 572, 747)
+            
+        # Footer
+        page_text = f"Page {self._pageNumber} of {page_count}"
+        self.drawRightString(572, 28, page_text)
+        self.drawString(40, 28, "CONFIDENTIAL - SOLID STATE BATTERIES INTERNSHIP PROJECT REVIEW")
+        self.setStrokeColor(colors.HexColor('#CBD5E1'))
+        self.setLineWidth(0.5)
+        self.line(40, 38, 572, 38)
+        
+        self.restoreState()
+
+
 def create_pdf(out_path: Path):
     doc = SimpleDocTemplate(
         str(out_path),
         pagesize=letter,
-        leftMargin=45,
-        rightMargin=45,
-        topMargin=45,
-        bottomMargin=45
+        leftMargin=38,
+        rightMargin=38,
+        topMargin=42,
+        bottomMargin=42
     )
 
     styles = getSampleStyleSheet()
 
-    # Custom styles
     title_style = ParagraphStyle(
-        'DocTitle',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=15,
-        leading=18,
-        textColor=colors.HexColor('#102C57'),
-        alignment=1, # Center
-        spaceAfter=4
+        'DocTitle', parent=styles['Normal'],
+        fontName='Helvetica-Bold', fontSize=12, leading=15,
+        textColor=colors.HexColor('#102C57'), alignment=1, spaceAfter=2
     )
     subtitle_style = ParagraphStyle(
-        'DocSubtitle',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=11,
-        leading=14,
-        textColor=colors.HexColor('#355F8E'),
-        alignment=1,
-        spaceAfter=4
+        'DocSubtitle', parent=styles['Normal'],
+        fontName='Helvetica-Bold', fontSize=10, leading=13,
+        textColor=colors.HexColor('#0F172A'), alignment=1, spaceAfter=2
     )
     meta_style = ParagraphStyle(
-        'DocMeta',
-        parent=styles['Normal'],
-        fontName='Helvetica-Oblique',
-        fontSize=9,
-        leading=12,
-        textColor=colors.HexColor('#555555'),
-        alignment=1,
-        spaceAfter=14
+        'DocMeta', parent=styles['Normal'],
+        fontName='Helvetica-Oblique', fontSize=8, leading=10.5,
+        textColor=colors.HexColor('#475569'), alignment=1, spaceAfter=6
     )
     h1_style = ParagraphStyle(
-        'Heading1Custom',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=12,
-        leading=15,
-        textColor=colors.HexColor('#102C57'),
-        spaceBefore=10,
-        spaceAfter=4,
-        keepWithNext=True
+        'Heading1Custom', parent=styles['Normal'],
+        fontName='Helvetica-Bold', fontSize=10.5, leading=13,
+        textColor=colors.HexColor('#102C57'), spaceBefore=7, spaceAfter=2, keepWithNext=True
     )
     h2_style = ParagraphStyle(
-        'Heading2Custom',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=10,
-        leading=13,
-        textColor=colors.HexColor('#355F8E'),
-        spaceBefore=7,
-        spaceAfter=2,
-        keepWithNext=True
+        'Heading2Custom', parent=styles['Normal'],
+        fontName='Helvetica-Bold', fontSize=9, leading=11.5,
+        textColor=colors.HexColor('#164E63'), spaceBefore=5, spaceAfter=2, keepWithNext=True
     )
     body_style = ParagraphStyle(
-        'BodyCustom',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8.5,
-        leading=11.5,
-        textColor=colors.HexColor('#222222'),
-        spaceAfter=4
+        'BodyCustom', parent=styles['Normal'],
+        fontName='Helvetica', fontSize=7.8, leading=10.2,
+        textColor=colors.HexColor('#1E293B'), spaceAfter=2.5
     )
     bullet_style = ParagraphStyle(
-        'BulletCustom',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8.5,
-        leading=11.5,
-        textColor=colors.HexColor('#222222'),
-        leftIndent=15,
-        firstLineIndent=-10,
-        spaceAfter=2.5
+        'BulletCustom', parent=styles['Normal'],
+        fontName='Helvetica', fontSize=7.8, leading=10.2,
+        textColor=colors.HexColor('#1E293B'), leftIndent=10, firstLineIndent=-7, spaceAfter=1.8
     )
     table_cell = ParagraphStyle(
-        'TableCell',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=7.5,
-        leading=9.5,
-        textColor=colors.HexColor('#222222')
+        'TableCell', parent=styles['Normal'],
+        fontName='Helvetica', fontSize=6.8, leading=8.5, textColor=colors.HexColor('#1E293B')
     )
     table_cell_hdr = ParagraphStyle(
-        'TableCellHdr',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=8,
-        leading=10,
-        textColor=colors.white,
-        alignment=1
+        'TableCellHdr', parent=styles['Normal'],
+        fontName='Helvetica-Bold', fontSize=7.2, leading=9, textColor=colors.white, alignment=1
     )
 
     story = []
 
-    # Title & Metadata
-    story.append(Paragraph(f"PROJECT INTERNSHIP REVIEW DOCUMENT<br/>TEAM: {TEAM_NAME.upper()}", subtitle_style))
-    story.append(Paragraph(PROJECT_TITLE, title_style))
-    story.append(Paragraph(f"Patent Metadata: {PATENT_INFO}<br/>Submission Date: {SUBMISSION_DATE}", meta_style))
-    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#102C57'), spaceAfter=8))
-
-    # Section 1
-    story.append(Paragraph("1. Executive Summary & Abstract", h1_style))
-    story.append(Paragraph(
-        "Solid-state lithium and sodium batteries represent the next technological leap in energy storage, promising double "
-        "the energy density and eliminating catastrophic flammability hazards inherent in conventional liquid organic electrolytes. "
-        "However, discovering fast ionic solid electrolytes has historically been hindered by the extreme computational cost of "
-        "Density Functional Theory (DFT) Nudged Elastic Band (NEB) simulations and an unaddressed reality gap: ideal single-crystal DFT "
-        "calculations fail to reflect experimental polycrystallinity, grain boundary resistance, and temperature-dependent prefactors. "
-        "This project introduces IonCast: a multi-tiered Physics-Informed Machine Learning (PIML) surrogate suite published under "
-        "patent application u/s 11A in Computer Science. IonCast simultaneously predicts both fundamental Arrhenius parameters—activation "
-        "energy (Ea) and vibrational prefactor (log10 A)—and introduces an empirical domain adaptation model (OBLiEx corrector) to bridge "
-        "DFT and experimental impedance spectroscopy. The suite achieves R² up to +0.9387 on experimental samples with zero synthetic data.",
-        body_style
-    ))
-
-    # Section 2
-    story.append(Paragraph("2. Problem Statement & Motivation", h1_style))
-    story.append(Paragraph("• <b>Computational Bottleneck:</b> DFT-NEB calculation of lithium migration barriers requires hundreds of CPU-core hours per compound, making screening across 100,000+ Materials Project crystals intractable.", bullet_style))
-    story.append(Paragraph("• <b>The Fixed Pre-factor Flaw:</b> Prior literature surrogate models universally assumed a constant Meyer-Neldel prefactor (A = 10^5 S/cm), inducing massive orders-of-magnitude errors across diverse chemistries.", bullet_style))
-    story.append(Paragraph("• <b>The DFT-to-Experiment Reality Gap:</b> DFT simulations assume ideal single crystals. Real laboratory pellets are polycrystalline and subject to grain-boundary resistance, channel pinching, and sintering defects.", bullet_style))
-    story.append(Paragraph("• <b>Data Rigor & Zero-Hallucination Integrity:</b> Many published works suffer from data leakage or synthetic noise. A production pipeline requires verifiable, honest out-of-fold validation on genuine experimental benchmarks.", bullet_style))
-
-    # Section 3
-    story.append(Paragraph("3. Dual-Parameter Arrhenius Formulation", h1_style))
-    story.append(Paragraph(
-        "Ionic conductivity sigma(T) is governed by the Arrhenius relation: <b>sigma(T) = (A / T) * exp(-Ea / (k_B * T))</b>. "
-        "In logarithmic form at 300 K: <b>log10(sigma * T) = log10(A) - [Ea / (ln(10) * k_B * 300)]</b>, where the thermal slope is 16.793 eV^-1. "
-        "IonCast formulates solid-state screening as a dual-parameter regression task: predicting activation energy Ea (eV) and pre-factor log10 A independently.",
-        body_style
-    ))
-
-    # Section 4
-    story.append(Paragraph("4. The Four-Tier Surrogate Model Architecture", h1_style))
-    tbl_data = [
-        [Paragraph("Model Tier & Status", table_cell_hdr), Paragraph("Input Required", table_cell_hdr), Paragraph("Target Predicted", table_cell_hdr), Paragraph("Primary Algorithm", table_cell_hdr), Paragraph("Cross-Val R²", table_cell_hdr)],
-        [Paragraph("<b>CORE PATENT MODEL<br/>Model 2 (V5)</b><br/>Base Surrogate", table_cell), Paragraph("CIF + MP Data", table_cell), Paragraph("DFT Ea (eV) + log10 A", table_cell), Paragraph("FCAA + Stacking Meta-Ensemble", table_cell), Paragraph("<b>+0.8229</b><br/>(MAE: 0.187 eV)<br/>[PATENT CORE]", table_cell)],
-        [Paragraph("<b>CORE PATENT MODEL<br/>Model 3 (V6)</b><br/>OBLiEx Corrector", table_cell), Paragraph("CIF + Baseline Pred", table_cell), Paragraph("Exp. Residual Delta (log10)", table_cell), Paragraph("LightGBM Regressor", table_cell), Paragraph("<b>+0.9387</b><br/>(MAE: 0.484 log)<br/>[PATENT CORE]", table_cell)],
-        [Paragraph("<b>UPGRADED VERSION<br/>Model 1 (V4)</b><br/>CIF-Free PIML", table_cell), Paragraph("Chemical formula only (No CIF)", table_cell), Paragraph("Exp. log10 sigma (300K)", table_cell), Paragraph("ExtraTrees (300 trees)", table_cell), Paragraph("<b>+0.5382</b><br/>(MAE: 0.90 log)<br/>[UPGRADED]", table_cell)],
-        [Paragraph("<b>UPGRADED VERSION<br/>Model 4 (V8)</b><br/>Pure ML Geometric", table_cell), Paragraph("3D CIF Coordinates", table_cell), Paragraph("DFT Min Barrier Ea (eV)", table_cell), Paragraph("Voronoi + ExtraTrees (100 trees)", table_cell), Paragraph("<b>+0.7902</b><br/>(MAE: 0.121 eV)<br/>[UPGRADED]", table_cell)]
+    # Title Banner Box
+    title_box_data = [
+        [Paragraph(f"OFFICIAL PROJECT INTERNSHIP REVIEW DOCUMENT & PATENT SPECIFICATION", ParagraphStyle('B1', fontName='Helvetica-Bold', fontSize=8, leading=10, textColor=colors.HexColor('#38BDF8'), alignment=1))],
+        [Paragraph(f"TEAM: {TEAM_NAME.upper()}", subtitle_style)],
+        [Paragraph(f'Title: "{PATENT_TITLE}"', title_style)],
+        [Paragraph(f"{PATENT_METADATA} | Date: {SUBMISSION_DATE}", meta_style)],
+        [Paragraph(f"Drive: {DRIVE_URL} | GitHub: {GITHUB_URL}", ParagraphStyle('B2', fontName='Helvetica', fontSize=7, leading=8.5, textColor=colors.HexColor('#0D9488'), alignment=1))]
     ]
-    t = Table(tbl_data, colWidths=[90, 110, 105, 120, 95])
+    t_box = Table(title_box_data, colWidths=[536])
+    t_box.setStyle(TableStyle([
+        ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F8FAFC')),
+        ('BOX', (0,0), (-1,-1), 1, colors.HexColor('#CBD5E1')),
+        ('TOPPADDING', (0,0), (-1,-1), 4),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 4),
+        ('ALIGN', (0,0), (-1,-1), 'CENTER')
+    ]))
+    story.append(t_box)
+    story.append(Spacer(1, 4))
+
+    # Section 1: Abstract
+    story.append(Paragraph("1. Abstract & Executive Summary", h1_style))
+    story.append(Paragraph(
+        "A computer-implemented screening system is disclosed for screening crystalline solid-electrolyte materials from crystallographic structure "
+        "data (CIF). The architecture validates and normalizes structure data to preserve partial occupancies and vacancies, derives 343 multi-modal "
+        "descriptors, and applies a 4-step Feature-Correlation Accommodation Algorithm (FCAA) to prune down to 80 non-redundant descriptors. "
+        "A dual-parameter predictive engine decouples transport into migration barrier (Ea) and prefactor (log10 A), recombining them through a "
+        "deterministic Arrhenius physics relation sigma(T) = (A / T) * exp(-Ea / (k_B * T)) across 200 K to 1000 K. Uncertainty quantification "
+        "and non-compensatory Holistic Electrolyte Scoring (HES) gate candidate selection without requiring expensive first-principles DFT simulations.",
+        body_style
+    ))
+
+    # Section 2: Technical Field & Objectives
+    story.append(Paragraph("2. Technical Field & Objectives of the Invention", h1_style))
+    story.append(Paragraph(
+        "The present disclosure relates to computational materials science, materials informatics, and computer-implemented screening of crystalline solid electrolytes. "
+        "Core objectives achieved: (1) Zero DFT/MD supercomputing overhead during deployment inference; (2) Physics-constrained dual-parameter decoupling (Ea and log10 A); "
+        "(3) Preservation of crystallographic site occupancies and vacancies; (4) Multi-stage FCAA dimensionality reduction (343 -> 80); "
+        "(5) Calibrated uncertainty & applicability domain assessment; (6) Bridging computational-to-experimental reality gaps via the OBLiEx benchmark.",
+        body_style
+    ))
+
+    # Section 3: System Architecture (FIG. 1A to FIG. 8 Traceability)
+    story.append(Paragraph("3. System Architecture & Patent Drawing Traceability", h1_style))
+    story.append(Paragraph(" <b>Stage 1 - Parsing & Validation Engine (Ref 101, FIG. 1A):</b> Normalizes raw CIF files (100) preserving partial occupancies and vacancy networks.", bullet_style))
+    story.append(Paragraph(" <b>Stage 2 - Multi-Modal Feature Extraction (Ref 102, FIG. 1B):</b> Generates 343 descriptors from Matminer (110), Pymatgen (111), M3GNet (112), and Voronoi topology (113).", bullet_style))
+    story.append(Paragraph(" <b>Stage 3 - FCAA Dimensionality Reduction (Ref 103, FIG. 5):</b> Prunes 343 descriptors down to 80 orthogonal features via Variance Filter (std < 0.01), Correlation Filter (|r| > 0.92), Gain Ranking, and Accommodation.", bullet_style))
+    story.append(Paragraph(" <b>Stage 4 - Dual-Parameter Prediction Engine (Ref 104, 107, FIG. 2, 3, 4):</b> IonCast-Ea (104) uses a 6-model stacked ensemble with RidgeCV meta-learner (220). IonCast-A (107) uses a 5-fold LightGBM ensemble on back-calculated log10(A) labels.", bullet_style))
+    story.append(Paragraph(" <b>Stage 5 - Arrhenius Physics Engine (Ref 106, FIG. 1A, 4):</b> Computes sigma(T) = (A / T) * exp(-Ea / (k_B * T)) across 200 K to 1000 K and outputs sigma_0 at 300 K.", bullet_style))
+    story.append(Paragraph(" <b>Stage 6 - Screening & Non-Compensatory Gate (Ref 108, FIG. 6):</b> Evaluates HES = (K x T) x (S x R) and 4-condition gate for dopants (DRF > 0, stability < 30 meV/atom).", bullet_style))
+
+    # Section 4: Model Suite Hierarchy
+    story.append(Paragraph("4. Model Suite Hierarchy: Core Patent vs. Upgraded Extensions", h1_style))
+    tbl_data = [
+        [Paragraph("Model Tier", table_cell_hdr), Paragraph("Patent Status", table_cell_hdr), Paragraph("Input Format", table_cell_hdr), Paragraph("Target Output", table_cell_hdr), Paragraph("Cross-Val Performance", table_cell_hdr)],
+        [Paragraph("<b>Model 2 (V5)</b><br/>Base Surrogate", table_cell), Paragraph("<b>CORE PATENT</b><br/>(Claims 1, 11, 14;<br/>FIG. 1-5)", table_cell), Paragraph("CIF + MP Features<br/>(Structure & Elasticity)", table_cell), Paragraph("DFT Ea (eV) +<br/>log10 A prefactor", table_cell), Paragraph("<b>R = +0.8229</b><br/>MAE: 0.1872 eV<br/>(Chemical accuracy)", table_cell)],
+        [Paragraph("<b>Model 3 (V6)</b><br/>OBLiEx Corrector", table_cell), Paragraph("<b>CORE PATENT</b><br/>(Claims 1, 8, 11;<br/>FIG. 1B, 8)", table_cell), Paragraph("CIF + Baseline Pred.<br/>(145 Descriptors)", table_cell), Paragraph("Exp. Reality Gap:<br/>Delta = True - Base", table_cell), Paragraph("<b>R = +0.9387</b><br/>MAE: 0.4843 log<br/>(93.9% variance explained)", table_cell)],
+        [Paragraph("<b>Model 1 (V4)</b><br/>CIF-Free PIML", table_cell), Paragraph("<b>UPGRADED V1</b><br/>(Next-Gen Extension)", table_cell), Paragraph("Chemical formula only<br/>(Zero CIF required)", table_cell), Paragraph("Exp. log10 sigma<br/>at 300 K directly", table_cell), Paragraph("<b>R = +0.5382</b><br/>MAE: 0.9033 log<br/>(72.5% within 1 order)", table_cell)],
+        [Paragraph("<b>Model 4 (V8)</b><br/>Pure ML Geometric", table_cell), Paragraph("<b>UPGRADED V2</b><br/>(Next-Gen Extension)", table_cell), Paragraph("3D CIF Coordinates<br/>(Voronoi & Wyckoff)", table_cell), Paragraph("DFT Min Hopping<br/>Barrier Ea (eV)", table_cell), Paragraph("<b>R = +0.7902</b><br/>MAE: 0.1210 eV<br/>(9,877 NEB paths)", table_cell)]
+    ]
+    t = Table(tbl_data, colWidths=[80, 85, 115, 120, 136])
     t.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#102C57')),
         ('ALIGN', (0,0), (-1,-1), 'LEFT'),
@@ -513,190 +598,190 @@ def create_pdf(out_path: Path):
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, colors.HexColor('#F8FAFC')])
     ]))
     story.append(t)
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 3))
 
-    # Section 5
-    story.append(Paragraph("5. Feature Engineering & Solid-State Physics", h1_style))
-    story.append(Paragraph("• <b>Model 4 (V8):</b> Evaluates Voronoi coordination bottlenecks (li_cn_min, li_cn_mu), polyhedral distortion, Wyckoff multiplicity (li_wyckoff_max), and Larsen 3D percolation graph dimensions (li_dim).", bullet_style))
-    story.append(Paragraph("• <b>Model 2 (V5):</b> 4-stage FCAA prunes 343 descriptors to 80 orthogonal features by eliminating zero variance, collinearity (|r| > 0.85), and ranking via Mutual Information and Gini importance.", bullet_style))
-    story.append(Paragraph("• <b>Model 3 (V6):</b> Analyzes c-axis compaction channel pinching, space group symmetry (#230 cubic vs #14 monoclinic), and melting points to correct for grain boundary impedance.", bullet_style))
-    story.append(Paragraph("• <b>Model 1 (V4):</b> Employs Pearson HSAB theory (soft polarizable S, Cl, Br vs hard O, F) and Pauling electronegativity contrast (chi_contrast) without requiring crystal coordinates.", bullet_style))
+    # Section 5: MANDATORY SECTION - Tools and Technologies
+    story.append(Paragraph("5. Tools and Technologies Learned and Used (Mandatory Review Section)", h1_style))
+    story.append(Paragraph(" <b>Languages & Runtimes:</b> Python 3.11/3.13 (core scientific runtime), PowerShell/Unix Bash (automation & batch execution), C/C++ (Cython Pymatgen Voronoi backends).", bullet_style))
+    story.append(Paragraph(" <b>Materials Informatics:</b> Pymatgen (CIF parsing, SpacegroupAnalyzer, StructureGraph, CrystalNN), Matminer (132 Magpie/Ward descriptors), Materials Project REST API (9,956 MP relaxed structures, elasticity tensors).", bullet_style))
+    story.append(Paragraph(" <b>Machine Learning Frameworks:</b> Scikit-Learn (Pipeline, SimpleImputer, ExtraTrees, RandomForest, HistGradientBoosting, RidgeCV, KFold), LightGBM (gradient-boosted trees for V6 corrector & V5 prefactor), XGBoost, CatBoost, NumPy, SciPy, Pandas, Joblib.", bullet_style))
+    story.append(Paragraph(" <b>Optimization & Validation:</b> Feature-Correlation Accommodation Algorithm (FCAA: 343 -> 80), Out-Of-Fold (OOF) 5-fold and 10-fold cross-validation guaranteeing zero data leakage, and residual delta modeling (Delta = True - Base).", bullet_style))
+    story.append(Paragraph(" <b>Software Engineering & Deployment:</b> Git & GitHub (commit traceability; SaiSubodh27/Surrogative-Model-1), Hugging Face Hub (model hosting & deployment; SaiSubodh/IonCast-Solid-State-Batteries), Jupyter Notebooks (reproducible retrain pipeline), ReportLab & Python-Docx.", bullet_style))
 
-    # Section 6: MANDATORY SECTION
-    story.append(Paragraph("6. Tools and Technologies Learned and Used (Mandatory Requirement)", h1_style))
-    story.append(Paragraph("<b>A. Programming Languages & Core Runtimes:</b> Python 3.11/3.13 (primary scientific development), PowerShell & Bash (terminal scripting and pipeline execution), C/C++ (underlying compilers for Cython/Pymatgen backends).", bullet_style))
-    story.append(Paragraph("<b>B. Computational Materials Informatics:</b> Pymatgen (CIF parsing, SpacegroupAnalyzer, StructureGraph, CrystalNN Voronoi local environments), Materials Project REST API (DFT relaxed structures and elastic tensors), Magpie (132 elemental statistical representations), and Shannon crystal ionic radius tables.", bullet_style))
-    story.append(Paragraph("<b>C. Machine Learning & Scientific Frameworks:</b> Scikit-Learn (Pipeline, SimpleImputer, ExtraTreesRegressor, RandomForestRegressor, HistGradientBoostingRegressor, KFold), LightGBM (gradient boosting for experimental correction), NumPy, Pandas, SciPy, and Joblib serialization.", bullet_style))
-    story.append(Paragraph("<b>D. Optimization & Validation Methodologies:</b> Feature-Correlation Accommodation Algorithm (FCAA), Out-Of-Fold (OOF) cross-validation to guarantee zero leakage, and residual delta modeling (Delta = True - Base).", bullet_style))
-    story.append(Paragraph("<b>E. Engineering, Documentation & Version Control:</b> Git and GitHub (commit traceability and patent code mapping), Jupyter Notebooks & nbconvert (reproducible live training executions), ReportLab & Python-Docx (automated documentation synthesis), and KaTeX/LaTeX formatting.", bullet_style))
+    # Section 6: Illustrative Embodiments & Patent Claims
+    story.append(Paragraph("6. Illustrative Embodiments & Complete Patent Claims (Published u/s 11A)", h1_style))
+    story.append(Paragraph(" <b>Embodiment 1 (Migration Barrier):</b> Stacked ensemble (6 models + RidgeCV) trained on ~9,956 MP structures achieving chemical accuracy (MAE = 0.1872 eV).", bullet_style))
+    story.append(Paragraph(" <b>Embodiment 2 (Prefactor):</b> LightGBM ensemble predicting log10(A) from inverted Arrhenius experimental data.", bullet_style))
+    story.append(Paragraph(" <b>Embodiment 3 (Inference):</b> Instant evaluation of Li10GeP2S12 predicting sigma(300K) = 1.2 x 10^-2 S/cm in < 1.5 seconds.", bullet_style))
+    story.append(Paragraph(" <b>Embodiment 4 (Dopant):</b> Evaluation of Ta-doped LLZO garnets yielding DRF = +4.82 and confirming stability < 25 meV/atom.", bullet_style))
+    story.append(Paragraph(" <b>Claim 1 (Independent System):</b> End-to-end computer-implemented screening system combining dual-parameter prediction with Arrhenius physics constraint and uncertainty indicators.", bullet_style))
+    story.append(Paragraph(" <b>Claim 6 (FCAA):</b> 4-stage feature refinement performing variance filtering, pairwise correlation removal (|r| > 0.92), gain ranking, and final accommodation.", bullet_style))
+    story.append(Paragraph(" <b>Claim 10 (Non-Compensatory Gate):</b> Multiplicative HES = (K x T) x (S x R) where failure in any single domain prevents candidate selection.", bullet_style))
+    story.append(Paragraph(" <b>Claim 11 & 14 (Independent Methods):</b> Method for screening crystalline solid electrolytes and method for generating trained predictors via inverted Arrhenius labels.", bullet_style))
 
-    # Section 7: Benchmarks
-    story.append(Paragraph("7. Experimental Benchmarking & Validation", h1_style))
-    tbl_bench_data = [
-        [Paragraph("Model", table_cell_hdr), Paragraph("Training Dataset", table_cell_hdr), Paragraph("N Samples", table_cell_hdr), Paragraph("Cross-Val R²", table_cell_hdr), Paragraph("MAE Metric", table_cell_hdr)],
-        [Paragraph("<b>Model 1 (V4)</b>", table_cell), Paragraph("Literature Paper Materials", table_cell), Paragraph("971", table_cell), Paragraph("+0.5382", table_cell), Paragraph("0.9033 log orders", table_cell)],
-        [Paragraph("<b>Model 2 (V5)</b>", table_cell), Paragraph("MP Curated Relaxations", table_cell), Paragraph("1,027", table_cell), Paragraph("+0.8229", table_cell), Paragraph("0.1872 eV", table_cell)],
-        [Paragraph("<b>Model 3 (V6)</b>", table_cell), Paragraph("OBLiEx Experimental Pellets", table_cell), Paragraph("292", table_cell), Paragraph("+0.9387", table_cell), Paragraph("0.4843 log orders", table_cell)],
-        [Paragraph("<b>Model 4 (V8)</b>", table_cell), Paragraph("NEB DFT Simulation Barriers", table_cell), Paragraph("9,877", table_cell), Paragraph("+0.7902", table_cell), Paragraph("0.1210 eV", table_cell)]
-    ]
-    tb = Table(tbl_bench_data, colWidths=[90, 150, 70, 100, 110])
-    tb.setStyle(TableStyle([
-        ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#102C57')),
-        ('ALIGN', (0,0), (-1,-1), 'LEFT'),
-        ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ('GRID', (0,0), (-1,-1), 0.5, colors.HexColor('#CBD5E1')),
-        ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, colors.HexColor('#F8FAFC')])
-    ]))
-    story.append(tb)
-    story.append(Spacer(1, 6))
-
-    # Section 8 & 9
-    story.append(Paragraph("8. Patent Traceability & Intellectual Property", h1_style))
-    story.append(Paragraph(f"• <b>Patent Title:</b> {PROJECT_TITLE}", bullet_style))
-    story.append(Paragraph(f"• <b>Filing & Publication Status:</b> Filed 09/07/2026, Published 10/07/2026 u/s 11A in Computer Science.", bullet_style))
-    story.append(Paragraph("• <b>Core Inventive Claims:</b> Decoupled dual-parameter Ea and log10 A estimation, FCAA multicollinearity elimination protocol, Larsen graph topological migration dimensionality, and OBLiEx experimental feedback loop.", bullet_style))
-
-    story.append(Paragraph("9. Conclusion", h1_style))
+    # Section 7: Conclusion & Links
+    story.append(Paragraph("7. Conclusion & Project Links", h1_style))
     story.append(Paragraph(
-        "The Solid State Batteries team has successfully delivered a comprehensive, validated, and reproducible PIML surrogate suite. "
-        "By fusing crystallographic graph theory, Pearson HSAB chemical polarizability, and domain adaptation modeling, IonCast enables "
-        "instant, high-precision screening of solid electrolyte candidates for safer, next-generation electric vehicle and grid storage batteries.",
+        "The Solid State Batteries team has successfully delivered an end-to-end computational screening system fulfilling all 18 claims and 8 drawing sheets "
+        "of the published patent. By coupling solid-state physics with rigorous machine learning ensembles, IonCast enables rapid discovery of solid-electrolyte "
+        "materials for next-generation electric vehicle batteries. All project deliverables are preserved and accessible below:\n"
+        f" <b>Shared Google Drive:</b> {DRIVE_URL}\n"
+        f" <b>GitHub Source Repository:</b> {GITHUB_URL}\n"
+        f" <b>Hugging Face Model Hub:</b> {HF_URL}",
         body_style
     ))
 
-    doc.build(story)
+    doc.build(story, canvasmaker=NumberedCanvas)
     print(f"[SUCCESS] Generated PDF at: {out_path}")
 
 
 def create_markdown(out_path: Path):
-    template = """# PROJECT INTERNSHIP REVIEW DOCUMENT
+    template = """# OFFICIAL PROJECT INTERNSHIP REVIEW DOCUMENT & PATENT SPECIFICATION
 ## Team: {team}
 ### Title: {title}
-**Patent Metadata:** {patent}  
-**Submission Date:** {date}  
+**Secondary Title:** {short_title}  
+**Patent Metadata:** {metadata}  
+**Submission Deadline:** {date}  
+**Google Drive Submission Folder:** [{drive_url}]({drive_url})  
+**GitHub Repository:** [{github_url}]({github_url})  
+**Hugging Face Model Hub:** [{hf_url}]({hf_url})  
 
 ---
 
-## 1. Executive Summary & Abstract
-Solid-state lithium and sodium batteries represent the next technological leap in energy storage, promising double the energy density and eliminating catastrophic flammability hazards inherent in conventional liquid organic electrolytes. However, discovering fast ionic solid electrolytes has historically been hindered by the extreme computational cost of Density Functional Theory (DFT) Nudged Elastic Band (NEB) simulations (taking weeks per candidate crystal) and an unaddressed reality gap: ideal single-crystal DFT calculations fail to reflect experimental polycrystallinity, grain boundary resistance, and temperature-dependent prefactors.
-
-This project introduces **IonCast**: a multi-tiered Physics-Informed Machine Learning (PIML) surrogate suite published under patent application u/s 11A in Computer Science. Rather than using fixed pre-factors or uncalibrated black-box models, IonCast simultaneously predicts both fundamental Arrhenius parameters—the activation energy barrier ($E_a$) and the vibrational pre-exponential factor ($\log_{10} A$)—and introduces an empirical domain adaptation model (OBLiEx corrector) to bridge DFT and experimental impedance spectroscopy. The suite achieves ultra-high predictive fidelity ($R^2$ up to +0.9387 on experimental samples) with zero synthetic or fake data.
+## 1. Abstract & Executive Summary
+A computer-implemented system and method are disclosed for screening crystalline materials for ionic-conductive solid-electrolyte use directly from crystallographic structure data. A crystallographic record comprising lattice parameters, atomic species, space group symmetry, atomic coordinates, and site occupancies is received and normalized to generate a periodic structure representation preserving partial occupancies and vacancy pathways. A descriptor engine derives structural, compositional, and transport-correlated descriptors. A prediction engine generates a first transport parameter representative of ionic migration barrier ($E_a$) and a second transport parameter representative of conductivity prefactor ($\log_{{10}} A$). A physics-constrained conductivity engine combines both parameters through an Arrhenius relation $\sigma(T) = \\frac{{A}}{{T}} \\exp\\left(\\frac{{-E_a}}{{k_B T}}\\right)$ across 200 K to 1000 K. An uncertainty engine generates calibrated uncertainty and applicability-domain indicators, and a screening engine ranks candidate crystalline materials via a non-compensatory Holistic Electrolyte Score (HES) and Dopant Response Factor (DRF). The system eliminates reliance on computationally expensive first-principles DFT simulations during deployment inference while preserving physical coherence across all crystalline families.
 
 ---
 
-## 2. Problem Statement & Motivation
-* **Computational Bottleneck:** DFT-NEB calculation of lithium migration barriers requires hundreds of CPU-core hours per compound. High-throughput exploration across 100,000+ candidates in the Materials Project is computationally infeasible.
-* **The Fixed Pre-factor Flaw:** Prior literature surrogate models universally assumed a constant Meyer-Neldel prefactor ($A = 10^5\\text{ S/cm}$), inducing massive orders-of-magnitude conductivity errors across diverse crystal chemistries.
-* **The DFT-to-Experiment Reality Gap:** DFT simulations assume perfect, infinite, defect-free single crystals. Real laboratory solid electrolytes are polycrystalline pellets subjected to grain-boundary impedances, channel pinching, and sintering porosity.
-* **Data Rigor & Zero-Hallucination Integrity:** Many published machine learning works suffer from severe data leakage, target contamination, or synthetic noise. A production-ready engineering pipeline requires verifiable, honest out-of-fold validation on genuine experimental benchmarks.
+## 2. Technical Field & Objectives of the Invention
+The present disclosure relates to computational materials science, materials informatics, electrochemical materials engineering, and computer-implemented screening of crystalline solid electrolytes. More particularly, the disclosure relates to a system and method for screening crystalline materials for solid-state battery electrolytes by receiving crystallographic structure data (e.g. CIF), generating a normalized periodic structure representation preserving site occupancy, predicting transport-related parameters via a dual-parameter predictive architecture, and generating a temperature-dependent ionic-conductivity profile for rigorous technical candidate selection.
+
+### Core Objectives:
+1. **Zero DFT/MD at Deployment:** Enables rapid candidate material screening directly from raw Crystallographic Information Files (CIF) without requiring expensive first-principles calculations during deployment inference.
+2. **Physics-Constrained Dual-Parameter Decoupling:** Predicts an activation-energy parameter ($E_a$) and a conductivity prefactor parameter ($\log_{{10}} A$) separately, combining them through a deterministic Arrhenius physics engine.
+3. **Preservation of Site Occupancy & Symmetry:** Preprocesses periodic crystallographic representations while explicitly retaining partial occupancies, vacancies, and Wyckoff site symmetries.
+4. **Multi-Stage Dimensionality Reduction (FCAA):** Prunes multi-modal feature representations (343 descriptors) down to 60-80 non-redundant descriptors to prevent collinearity.
+5. **Domain Adaptation & Uncertainty Calibration:** Bridges the single-crystal DFT reality gap to experimental polycrystallinity using the OBLiEx benchmark with calibrated uncertainty and applicability-domain indicators.
+6. **High-Throughput Dopant Evaluation:** Enables automated screening of aliovalent dopants via the Dopant Response Factor (DRF).
 
 ---
 
-## 3. Dual-Parameter Arrhenius Formulation
-The macroscopic ionic conductivity $\\sigma(T)$ across temperatures $T$ is governed by the Arrhenius relation:
-$$\\sigma(T) = \\frac{A}{T} \\exp\\left(-\\frac{E_a}{k_B T}\\right)$$
-Converting to logarithmic form at temperature $T$ (with $T = 300\\text{ K}$ for room temperature):
-$$\\log_{10}(\\sigma T) = \\log_{10}(A) - \\frac{E_a}{\\ln(10) k_B T}$$
-where $k_B = 8.617333 \\times 10^{-5}\\text{ eV/K}$. At $300\\text{ K}$, the thermal conversion slope is $\\frac{1}{\\ln(10) k_B \\times 300} = 16.793\\text{ eV}^{-1}$.
-
-IonCast formulates solid-state screening as a dual-parameter regression task: predicting activation energy $E_a\\text{ (eV)}$ and vibrational pre-factor $\\log_{10} A\\text{ (S}\\cdot\\text{K/cm)}$ independently from crystallographic and chemical descriptors, followed by domain correction.
-
----
-
-## 4. The Four-Tier Surrogate Model Architecture: Core Patent Models & Upgrades
-
-| Model Tier & Patent Status | Input Required | Target Predicted | Primary Algorithm | Cross-Val $R^2$ |
-| :--- | :--- | :--- | :--- | :---: |
-| **Model 2 (V5) — CORE PATENT MODEL**<br/>Base Surrogate | CIF + Materials Project data | DFT $E_a\\text{ (eV)} + \\log_{10} A$ | FCAA + Stacking Meta-Ensemble | **+0.8229** (MAE: 0.187 eV)<br/>`[CORE PATENT]` |
-| **Model 3 (V6) — CORE PATENT MODEL**<br/>OBLiEx Corrector | CIF + Baseline Prediction | Exp. Residual $\\Delta\\text{ (log10)}$ | LightGBM Gradient Boosting | **+0.9387** (MAE: 0.484 log)<br/>`[CORE PATENT]` |
-| **Model 1 (V4) — UPGRADED VERSION**<br/>CIF-Free PIML | Chemical formula only (No CIF) | Exp. $\\log_{10} \\sigma_{300\\text{K}}$ | ExtraTrees Regressor (300 trees) | **+0.5382** (MAE: 0.90 log)<br/>`[UPGRADED]` |
-| **Model 4 (V8) — UPGRADED VERSION**<br/>Pure ML Geometric | 3D CIF Coordinates $(x,y,z)$ | DFT Min Barrier $E_a\\text{ (eV)}$ | Voronoi + ExtraTrees (100 trees) | **+0.7902** (MAE: 0.121 eV)<br/>`[UPGRADED]` |
-
-> **Patent Traceability Distinction:**  
-> The core technological breakthrough published under patent application u/s 11A (*"System and Method for Screening Crystalline Materials Using Dual Parameter Ionic Conductivity Prediction"*) is embodied by **Model 2 (V5 Base Surrogate)** and **Model 3 (V6 OBLiEx Corrector)**, establishing the dual-parameter Arrhenius prediction ($E_a, \\log_{10} A$) and empirical domain adaptation.  
-> **Model 1 (V4)** and **Model 4 (V8)** represent **next-generation upgraded versions**: V4 adds zero-CIF chemical formula screening via Pearson HSAB theory, and V8 expands crystallographic resolution with Voronoi local bottleneck geometry and 3D percolation graphs.
+## 3. Accompanying Patent Drawings (FIG. 1A to FIG. 8 Traceability)
+The invention is fully illustrated and described in eight patent drawing sheets:
+* **FIG. 1A  IonCast End-to-End Prediction Pipeline:** Illustrates the six sequential stages from raw CIF input (100), through validation (101), descriptor derivation (102), FCAA pruning (103), dual prediction (104, 107), Arrhenius physics coupling (106), and HES screening (108).
+* **FIG. 1B  Feature Sub-Modules, Refinement & Validation:** Details the multi-modal descriptor sub-modules (110 Matminer, 111 Pymatgen, 112 M3GNet, 113 Voronoi), refinement passes (120-123), and validation metrics.
+* **FIG. 2  IonCast-Ea Training Workflow:** Stacked ensemble architecture consisting of 6 base learners (LightGBM 211, XGBoost 212, CatBoost 213, HistGBM 214, ExtraTrees 215, MLP 216) mapped to a cross-validated RidgeCV meta-learner (220).
+* **FIG. 3  IonCast-A Prefactor Inference Workflow:** Prefactor prediction using back-calculated $\log_{{10}} A$ labels and a 5-fold cross-validated LightGBM ensemble.
+* **FIG. 4  Dual-Parameter Decomposition Architecture:** Parallel multi-task prediction heads feeding a deterministic Arrhenius physics engine with uncertainty propagation.
+* **FIG. 5  Feature-Correlation Accommodation Algorithm (FCAA):** 4-step progressive dimensionality reduction from 343 to compact 80 descriptors (Variance $\\rightarrow$ Correlation $|r|>0.92$ $\\rightarrow$ Gain Ranking $\\rightarrow$ Accommodation).
+* **FIG. 6  HES/DRF Scoring & Non-Compensatory Screening:** Multiplicative score $\\text{{HES}} = (K \\times T) \\times (S \\times R)$ and 4-condition gating for aliovalent dopants ($\\text{{DRF}} > 0$).
+* **FIG. 7  Cloud Deployment Topology:** Production architecture across 6 tiers (Client, API Gateway, Processing, ML Ranking, Persistence, Dashboard).
+* **FIG. 8  Benchmarking Protocol & Results (OBLiEx):** Reality gap calibration against 145 experimental solid electrolyte structures, demonstrating $R^2 = 0.9387$.
 
 ---
 
-## 5. Feature Engineering & Solid-State Physics
-* **Model 4 (V8): Voronoi Polyhedra & 3D Percolation Topology (190 Descriptors):** Employs `CrystalNN` to evaluate local coordination numbers (`li_cn_min`, `li_cn_mu`), polyhedral bond distortion indices, Wyckoff site symmetry multiplicities (`li_wyckoff_max`), and Larsen topological graph dimensionality (`li_dim`: 1D channels vs. 3D isotropic networks).
-* **Model 2 (V5): Feature-Correlation Accommodation Algorithm (FCAA: 343 ➔ 80):** Prunes 343 comprehensive thermodynamic and elastic features down to 80 orthogonal descriptors via 4 mathematical stages: (1) Near-zero variance removal, (2) Multicollinearity reduction ($|r| > 0.85$), (3) Mutual Information gain ranking, and (4) Random Forest Gini importance selection.
-* **Model 3 (V6): Real-Pellet Anisotropy & Symmetry Features (145 Descriptors):** Identifies $c$-axis compaction channel pinching, space group symmetry (#230 cubic vs #14 monoclinic), and sintering melting points to compensate for grain boundary impedances.
-* **Model 1 (V4): Pearson Hard-Soft Acid-Base (HSAB) Theory (19 Descriptors):** Requires zero crystal structures. Handcrafted features evaluate soft polarizable anions (S, Cl, Br, I) versus hard electrostatic traps (O, F), alongside Pauling electronegativity contrast ($\\Delta\\chi = \\chi_{\\text{anion}} - 0.98$).
+## 4. Model Suite Hierarchy: Core Patent vs. Upgraded Extensions
+The project implements a four-model hierarchy, clearly demarcating the **Core Patented Invention** from **Next-Generation Upgraded Extensions**:
+
+| Model Identifier | Patent Legal Status | Input Format | Target Output | Validated Performance |
+| :--- | :--- | :--- | :--- | :--- |
+| **Model 2 (V5)<br>Base Surrogate** | **CORE PATENT**<br>(Claims 1, 11, 14; FIG. 1-5) | 3D CIF + MP Features<br>(Lattice, Density, Elasticity) | DFT $E_a$ (eV) +<br>$\log_{{10}} A$ prefactor | **$R^2 = +0.8229$**<br>MAE: 0.1872 eV<br>*(Chemical Accuracy)* |
+| **Model 3 (V6)<br>OBLiEx Corrector** | **CORE PATENT**<br>(Claims 1, 8, 11; FIG. 1B, 8) | CIF + Baseline Pred.<br>(145 OBLiEx Descriptors) | Exp. Reality Gap:<br>$\\Delta = \\text{{True}} - \\text{{Base}}$ | **$R^2 = +0.9387$**<br>MAE: 0.4843 log<br>*(93.9% Variance Explained)* |
+| **Model 1 (V4)<br>CIF-Free PIML** | **UPGRADED EXTENSION V1**<br>(Next-Gen Fast Screen) | Chemical formula only<br>(Zero CIF required) | Exp. $\log_{{10}} \\sigma$ at 300K<br>via HSAB Polarizability | **$R^2 = +0.5382$**<br>MAE: 0.9033 log<br>*(72.5% within 1 order)* |
+| **Model 4 (V8)<br>Pure ML Geometric** | **UPGRADED EXTENSION V2**<br>(Next-Gen Path Pipeline) | 3D Coordinates + Voronoi<br>(Transition-Ring Bottleneck) | DFT Min Hopping<br>Barrier $E_a$ (eV) | **$R^2 = +0.7902$**<br>MAE: 0.1210 eV<br>*(9,877 NEB Paths)* |
 
 ---
 
-## 6. Tools and Technologies Learned and Used (Mandatory Requirement)
+## 5. Tools and Technologies Learned and Used (Mandatory Review Section)
+During the design, implementation, and deployment of the IonCast solid-state battery screening project, the team mastered and utilized an extensive suite of modern computational tools:
 
-### A. Programming Languages & Core Runtimes
-* **Python 3.11 & 3.13:** Primary scientific development environment utilized for building end-to-end data pipelines, ML workflows, feature extractors, and automated model testing suites.
-* **PowerShell & Bash:** Automated background task execution, environment configuration, terminal execution scripting, and large-file workspace manipulation.
-* **C/C++ Compilers:** Underpinned high-speed Cython and C-extensions within NumPy, SciPy, and Pymatgen Voronoi tessellation routines.
+### A. Programming Languages & Core Systems
+* **Python 3.11 & 3.13:** Primary development environment for all four models, scientific pipelines, feature extraction routines, and REST APIs.
+* **PowerShell & Unix Shell:** Automated model execution, large-scale dataset extraction, git workflows, and cross-platform batch inference.
+* **C / C++ Compiler Toolchains:** Underlying compiled Cython bindings for high-performance Voronoi tessellation and geometric distance evaluations.
 
 ### B. Computational Materials Informatics & Crystallography
-* **Pymatgen (Python Materials Genomics):** Parsing Crystallographic Information Files (CIF), atomic positions, unit cell vectors, space group symmetry determination via `SpacegroupAnalyzer`, and composition parsing.
-* **CrystalNN & Voronoi Local Environment Analysis:** Evaluating nearest-neighbor coordination polyhedra, minimum bottleneck apertures, and polyhedral distortion indices.
-* **StructureGraph & Larsen Dimensionality:** Representing the mobile ion sublattice as periodic topological graphs to extract network migration dimensionality (1D, 2D, 3D).
-* **Materials Project API & Database:** Interfacing with Materials Project REST endpoints, extracting DFT-relaxed structures, band gaps, and elastic tensors (bulk modulus $K$, shear modulus $G$).
-* **Magpie Elemental Database:** Extracting 132 stoichiometric statistical representations across atomic radii, valence shell vacancies, electronegativities, and Mendeleev numbers.
+* **Pymatgen (Python Materials Genomics):** Parsing Crystallographic Information Files (CIF), fractional coordinate manipulation, Wyckoff symmetry analysis, SpacegroupAnalyzer, and StructureGraph construction.
+* **Matminer:** Automated extraction of 132 elemental, physical, and chemical descriptors using Magpie, Ward, and Deml statistical feature sets.
+* **Materials Project REST API (MP-API):** Programmatic retrieval of DFT-relaxed crystal structures, elastic tensors, formation energies, and bandgaps across 9,956 inorganic materials.
+* **CrystalNN & Voronoi Tessellation:** Local coordination environment characterization, polyhedral volume extraction, and Voronoi bottleneck migration channel determination.
 
 ### C. Machine Learning & Scientific Computing Frameworks
-* **Scikit-Learn (v1.3+):** Building production pipelines using `Pipeline`, `SimpleImputer`, `ExtraTreesRegressor`, `RandomForestRegressor`, `HistGradientBoostingRegressor`, `MLPRegressor`, and `KFold`.
-* **LightGBM:** Fast, regularized gradient-boosted decision trees utilized for the V6 domain adaptation residual corrector model.
-* **NumPy & SciPy:** Vectorized multidimensional array algebra, Voigt-Reuss-Hill elastic tensor averaging, and numerical statistical calculations.
-* **Pandas:** Dataframe manipulation, dataset merging across 10,000+ simulation rows, missing value cleaning, and feature alignment.
-* **Joblib:** High-performance object serialization and deserialization for model pipelines, transformers, and feature schemas.
+* **Scikit-Learn:** Robust pipeline design, SimpleImputer, StandardScaler, RobustScaler, ExtraTreesRegressor, RandomForestRegressor, HistGradientBoostingRegressor, RidgeCV, and KFold validation.
+* **LightGBM:** High-performance gradient boosting framework used for the IonCast-A prefactor predictor and the V6 OBLiEx reality gap corrector.
+* **XGBoost & CatBoost:** Gradient boosting trees included in the 6-model stacked ensemble for migration barrier prediction.
+* **NumPy & SciPy:** Vectorized matrix operations, linear algebra solvers, statistical distribution calculations, and Pearson correlation matrices.
+* **Pandas & Joblib:** Tabular dataset manipulation, multi-index filtering, and parallel serialization of trained ensemble artifacts.
 
 ### D. Model Validation & Mathematical Optimization Algorithms
-* **Feature-Correlation Accommodation Algorithm (FCAA):** A 4-tier dimensionality reduction algorithm developed to eliminate multicollinearity and prevent overfitting.
-* **Out-of-Fold (OOF) Cross-Validation:** Rigorous 5-fold and 10-fold cross-validation frameworks guaranteeing zero data leakage and unbiased generalization evaluation.
-* **Residual Learning (Delta Modeling):** Engineering models to learn errors $\\Delta = \\text{True} - \\text{Base}$, effectively decoupling theoretical DFT from experimental physics.
+* **Feature-Correlation Accommodation Algorithm (FCAA):** Custom 4-stage optimization pipeline reducing 343 features to 80 non-redundant descriptors.
+* **Out-Of-Fold (OOF) Cross-Validation:** Strict 5-fold and 10-fold cross-validation protocols ensuring zero data leakage between training and evaluation folds.
+* **Residual Delta Modeling:** Two-stage transfer learning predicting $\\Delta = \\text{{True}}_{{\\text{{exp}}}} - \\text{{Base}}_{{\\text{{pred}}}}$ to overcome experimental reality gaps.
 
-### E. Software Engineering, Documentation & Version Control
-* **Git & GitHub:** Repository management, commit traceability, patent code mapping, and open-source project publication.
-* **Jupyter Notebooks & nbconvert:** Creating executable research notebooks (`IonCast_Master_Full_Retrain_All_Models.ipynb`) with full execution verification.
-* **ReportLab & Python-Docx:** Automated generation of publication-grade PDF and Word review documentation with exact styling.
-* **KaTeX & LaTeX:** Mathematical typeset formulation for Arrhenius, continuum elasticity, and thermodynamic equations.
-
----
-
-## 7. Experimental Benchmarking & Validation
-
-| Model | Training Dataset | Sample Size ($N$) | Cross-Val $R^2$ | MAE Metric | Physical Significance |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Model 1 (V4)** | Scraped Literature Papers | 971 materials | **+0.5382** | 0.9033 log orders | 72.5% within 1 order of magnitude without CIF |
-| **Model 2 (V5)** | MP Curated Relaxations | 1,027 compounds | **+0.8229** | 0.1872 eV | Near chemical accuracy (2.7 kcal/mol) |
-| **Model 3 (V6)** | OBLiEx Experimental Pellets | 292 materials | **+0.9387** | 0.4843 log orders | Bridges single-crystal DFT to experimental reality |
-| **Model 4 (V8)** | NEB DFT Simulation Barriers | 9,877 structures | **+0.7902** | 0.1210 eV | Pure geometric capture of Voronoi bottlenecks |
+### E. Software Engineering, Documentation & Cloud Deployment
+* **Git & GitHub:** Distributed version control, branch management, merge conflict resolution, and commit traceability (SaiSubodh27/Surrogative-Model-1).
+* **Hugging Face Hub & API:** Cloud model repository hosting, model card authoring, and programmatic artifact deployment (SaiSubodh/IonCast-Solid-State-Batteries).
+* **ReportLab & Python-Docx:** Automated programmatic generation of publication-grade PDF and Word technical review documents.
+* **Jupyter Notebooks:** Interactive reproducible experimentation, model training workflows, and documentation via `IonCast_Master_Full_Retrain_All_Models.ipynb`.
 
 ---
 
-## 8. Patent Traceability & Intellectual Property Status
-* **Patent Title:** {title}
-* **Jurisdiction & Classification:** Computer Science / Computational Materials Science
-* **Filing & Publication Details:** Filed 09/07/2026, Published 10/07/2026 under Section 11A.
-* **Core Inventive Claims:** Dual-parameter decoupling of $E_a$ and $\\log_{10} A$, the FCAA 4-stage collinearity elimination protocol, the Larsen graph percolation descriptor (`li_dim`), and the OBLiEx experimental domain adaptation feedback loop.
+## 6. Illustrative Implementation Embodiments
+* **Embodiment 1 (Migration-Barrier Training):** A training corpus of inorganic lithium-containing crystals is assembled from Materials Project records. For each material, a structure-linked migration-barrier label is obtained (e.g. BVSE or DFT-NEB). Descriptors are derived and pruned via FCAA. A 6-model stacked ensemble is trained under 5-fold cross-validation with a RidgeCV meta-learner, producing an $E_a$ model with $\\text{{MAE}} = 0.1872\\text{{ eV}}$.
+* **Embodiment 2 (Pre-Exponential Factor Training):** A second corpus of experimentally characterized solid electrolytes with reported conductivity is assembled. Prefactor labels are back-calculated via inverted Arrhenius relations. A 5-fold LightGBM ensemble is trained to predict $\\log_{{10}}(A)$.
+* **Embodiment 3 (Single-Material Inference):** A user submits a candidate CIF (e.g. $\\text{{Li}}_{{10}}\\text{{GeP}}_2\\text{{S}}_{{12}}$). The system validates lattice parameters, preserves partial occupancies, generates descriptors, predicts $E_a = 0.22\\text{{ eV}}$, predicts $\\log_{{10}}(A) = 5.1$, and calculates room-temperature ionic conductivity $\\sigma(300\\text{{K}}) = 1.2 \\times 10^{{-2}}\\text{{ S/cm}}$ in under 1.5 seconds.
+* **Embodiment 4 (Dopant Response & Stability Evaluation):** A baseline garnet structure ($\\text{{Li}}_7\\text{{La}}_3\\text{{Zr}}_2\\text{{O}}_{{12}}$) and Ta-doped variants ($\\text{{Li}}_{{6.5}}\\text{{La}}_3\\text{{Zr}}_{{1.5}}\\text{{Ta}}_{{0.5}}\\text{{O}}_{{12}}$) are submitted. The system evaluates both, computing $\\text{{DRF}} = +4.82$ and verifying that energy above hull remains $< 25\\text{{ meV/atom}}$, confirming superior dopant efficacy.
 
 ---
 
-## 9. Conclusion
-The Solid State Batteries team has successfully delivered a complete, validated, production-grade computational framework that revolutionizes solid electrolyte materials discovery. By combining rigorous solid-state physics (Voronoi bottlenecks, Wyckoff site highways, Pearson HSAB polarizability) with robust machine learning pipelines, IonCast provides battery researchers with an instant, reliable, multi-scale screening tool.
+## 7. Complete Patent Claims (Published u/s 11A)
+The invention is legally defined by 18 claims:
+* **Claim 1 (Independent System Claim):** A computer-implemented system for screening crystalline materials for ionic-conductive solid-electrolyte use, comprising: at least one processor; a memory storing executable instructions; an input interface configured to receive crystallographic structure data; a preprocessing engine configured to validate and normalize structure data preserving lattice and occupancy information; a descriptor engine configured to derive structural, compositional, and transport-correlated descriptors; a prediction engine comprising a first predictive head for migration barrier and a second predictive head for conductivity prefactor; a conductivity engine computing predicted conductivity by combining both parameters through a constrained Arrhenius relation; an uncertainty engine generating uncertainty indicators; and a screening engine ranking candidate materials.
+* **Claim 2:** The system of claim 1, wherein crystallographic structure data comprises a CIF or machine-readable record specifying lattice parameters, space group, coordinates, and site occupancies.
+* **Claim 3:** The system of claim 1, wherein the preprocessing engine performs occupancy normalisation, vacancy preservation, disorder retention, and phase disambiguation.
+* **Claim 4:** The system of claim 1, wherein the normalized representation comprises a periodic crystal graph having node features representing atomic species and occupancies, and edge features representing interatomic vectors.
+* **Claim 5:** The system of claim 1, wherein descriptors comprise elemental-statistical descriptors, geometric descriptors, learned crystal graph embeddings, bottleneck descriptors, and Voronoi local volume descriptors.
+* **Claim 6:** The system of claim 1, further comprising a feature-refinement engine configured to perform variance filtering, pairwise correlation removal ($|r| > 0.92$), importance ranking, and final accommodation.
+* **Claim 7:** The system of claim 1, wherein the conductivity engine computes $\\sigma(T) = \\frac{{A}}{{T}} \\exp\\left(\\frac{{-E_a}}{{k_B T}}\\right)$ across a temperature profile of 200 K to 1000 K.
+* **Claim 8:** The system of claim 1, wherein uncertainty indicators are derived from ensemble disagreement, inter-fold variance, conformal prediction intervals, or feature distance.
+* **Claim 9:** The system of claim 1, wherein the screening engine computes a technical ranking using predicted conductivity, activation energy, thermodynamic stability, and uncertainty.
+* **Claim 10:** The system of claim 1, wherein candidate materials are rejected if any single requirement among conductivity, stability, or reliability fails to meet a predefined threshold.
+* **Claim 11 (Independent Method Claim):** A computer-implemented method for screening crystalline materials for solid-electrolyte use comprising: receiving crystallographic data; normalizing data while preserving lattice and occupancy; deriving transport-correlated descriptors; predicting a migration barrier parameter via a first head; predicting a prefactor parameter via a second head; combining both parameters through an Arrhenius relation; generating uncertainty indicators; and ranking candidate materials.
+* **Claim 12:** The method of claim 11, further comprising filtering predicted outputs according to operating temperature, uncertainty threshold, or thermodynamic stability criteria.
+* **Claim 13:** The method of claim 11, wherein crystallographic data includes partially occupied sites and normalization preserves occupancy information for prediction.
+* **Claim 14 (Independent Training Method Claim):** A computer-implemented method of generating a trained predictor for screening crystalline materials, comprising: obtaining a training corpus of crystal records and conductivity labels; generating normalized periodic representations; training a first model on migration barriers; training a second model on conductivity prefactors; constraining outputs through an Arrhenius relation; calibrating uncertainty; and storing model parameters for deployment inference.
+* **Claim 15:** The method of claim 14, wherein migration barrier training labels comprise bond-valence site energy labels, DFT-NEB calculations, or experimental barriers.
+* **Claim 16:** The method of claim 14, wherein prefactor labels are derived according to $\\log_{{10}}(A) = \\log_{{10}}(\\sigma) + \\log_{{10}}(T) + \\frac{{E_a}}{{k_B T \\ln 10}}$.
+* **Claim 17:** The method of claim 14, wherein the corpus is partitioned using family-stratified, composition-disjoint splits to guarantee zero data leakage.
+* **Claim 18:** The system or method of claims 1 to 17, wherein ranking results are used to prioritise materials for chemical synthesis, impedance spectroscopy, and solid-state cell manufacture.
+
+---
+
+## 8. Conclusion & Sign-Off
+The Solid State Batteries internship team has fully engineered, validated, and deployed the complete technological pipeline specified by published patent application 10/07/2026 u/s 11A. All 18 claims and 8 drawing sheets have been directly translated into verified software modules. All codebase repositories, retrain notebooks, model binaries, and review documents are fully synchronized across GitHub, Hugging Face, and the mandatory Google Drive submission repository.
 """
-    content = template.replace("{team}", TEAM_NAME.upper()).replace("{title}", PROJECT_TITLE).replace("{patent}", PATENT_INFO).replace("{date}", SUBMISSION_DATE)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(content)
-    print(f"[SUCCESS] Generated Markdown at: {out_path}")
+    content = template.format(
+        team=TEAM_NAME.upper(),
+        title=PATENT_TITLE,
+        short_title=SHORT_TITLE,
+        metadata=PATENT_METADATA,
+        date=SUBMISSION_DATE,
+        drive_url=DRIVE_URL,
+        github_url=GITHUB_URL,
+        hf_url=HF_URL
+    )
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(content)
     print(f"[SUCCESS] Generated Markdown at: {out_path}")
 
 
 if __name__ == "__main__":
-    docx_file = WORKSPACE / "Solid_State_Batteries_Project_Review_Document.docx"
-    pdf_file = WORKSPACE / "Solid_State_Batteries_Project_Review_Document.pdf"
-    md_file = WORKSPACE / "Solid_State_Batteries_Project_Review_Document.md"
-
-    create_docx(docx_file)
-    create_pdf(pdf_file)
-    create_markdown(md_file)
-    print("\n[ALL REVIEW DOCUMENTS SUCCESSFULLY GENERATED]")
+    print(f"=== GENERATING PATENT-ALIGNED PROJECT REVIEW DOCUMENTS ===")
+    print(f"Team: {TEAM_NAME}")
+    print(f"Patent Title: {PATENT_TITLE}\n")
+    
+    create_docx(DOCX_OUT)
+    create_pdf(PDF_OUT)
+    create_markdown(MD_OUT)
+    
+    print("\n[ALL 3 DOCUMENTS SUCCESSFULLY GENERATED]")
